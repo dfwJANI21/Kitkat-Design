@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#cf0a20">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="other">
+  <meta name="description" content="Take a break with KitKat, the crispy wafer covered in smooth milk chocolate.">
+  <meta property="og:title" content="Have a break. Have a KitKat.">
+  <meta property="og:description" content="Crispy wafer fingers layered in smooth milk chocolate.">
+  <meta property="og:image" content="assets/kitkat-snap.webp">
+  <title>Have a break. Have a KitKat.</title>
+  <link rel="icon" href="assets/kitkat-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#hero">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="KitKat home">
+        <img src="assets/kitkat-logo.webp" alt="" width="208" height="141">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
+        Menu
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <a href="https://www.kitkat.co.uk/products">Products</a>
+        <a href="https://www.kitkat.com/kitkat-history">Our Story</a>
+        <a href="https://www.kitkat.com/latest-news">The Break Room</a>
+        <a href="https://www.kitkat.co.uk/products/new-in">Flavors</a>
+      </nav>
+      <a class="buy-link button button-light" href="https://www.tesco.com/shop/en-GB/search?query=kitkat">Where to Buy</a>
+    </div>
+  </header>
+
+  <main id="hero" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title" data-enter>
+      <div class="hero-copy">
+        <h1 id="hero-title">
+          <img src="assets/break-headline.webp" alt="Have a break. Have a KitKat." width="1320" height="472" fetchpriority="high">
+        </h1>
+        <p>Crispy wafer fingers layered in smooth, creamy milk chocolate. Take a moment to snap, share, and savor your break.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="https://www.kitkat.co.uk/products/classic-range">Find Your Break</a>
+          <a class="button button-outline" href="https://www.kitkat.co.uk/products/new-in">Explore Flavors</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img class="product" src="assets/kitkat-snap.webp"
+          srcset="assets/kitkat-snap-small.webp 820w, assets/kitkat-snap.webp 1464w"
+          sizes="(max-width: 759px) 100vw, 55vw"
+          alt="A KitKat wafer bar snapping in two amid a splash of chocolate" width="1464" height="1070" fetchpriority="high">
+        <img class="glass" src="assets/chocolate-glass.webp" alt="" width="205" height="258">
+      </div>
+    </section>
+  </main>
+</body>
+</html>
