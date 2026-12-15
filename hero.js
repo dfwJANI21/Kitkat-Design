@@ -87,6 +87,25 @@ const follow = { x: 0, y: 0 };
 const chocolate = typeof LiquidChocolate === "function"
   ? new LiquidChocolate(stage.querySelector(".chocolate-trail"))
   : null;
+const splashCanvas = stage.querySelector(".splash-cursor");
+let fluid;
+
+function cursorEffect() {
+  if (fluid === undefined) {
+    try {
+      fluid = typeof createSplashCursor === "function" ? createSplashCursor(splashCanvas) : null;
+    } catch {
+      fluid = null;
+    }
+  }
+  return fluid ?? chocolate;
+}
+
+splashCanvas.addEventListener("webglcontextlost", (event) => {
+  event.preventDefault();
+  fluid = null;
+});
+splashCanvas.addEventListener("webglcontextrestored", () => { fluid = undefined; });
 const depthLayers = [
   [stage.querySelector(".hero-lettering"), "text", 10, 7],
   [stage.querySelector(".product-depth"), "bar", 24, 16],
@@ -114,7 +133,8 @@ function followPointer(time) {
   if (settled) Object.assign(follow, target);
   drawDepth();
 
-  const trailIsVisible = chocolate?.draw(time);
+  const trailIsVisible = (fluid ?? chocolate)?.draw(time);
+  if (fluid && trailIsVisible === null) fluid = null;
   if (settled && !trailIsVisible) {
     frame = 0;
     lastTime = 0;
@@ -156,17 +176,24 @@ function stopTracking() {
   Object.assign(target, { x: 0, y: 0 });
   Object.assign(follow, target);
   drawDepth();
+  fluid?.clear();
   chocolate?.clear();
   magneticButtons.forEach(resetButton);
 }
 
 stage.addEventListener("pointermove", (event) => {
   if (!finePointer.matches || reduceMotion.matches || event.pointerType !== "mouse" || !intro.hidden) return;
-  chocolate?.move(event);
+  cursorEffect()?.move(event);
   const normalize = (position, size) => Math.max(-1, Math.min(1, 2 * position / size - 1));
   easeTo(normalize(event.clientX, window.innerWidth), normalize(event.clientY, window.innerHeight));
 }, { passive: true });
+stage.addEventListener("pointerdown", (event) => {
+  if (!finePointer.matches || reduceMotion.matches || event.pointerType !== "mouse" || event.button !== 0 || !intro.hidden) return;
+  cursorEffect()?.splash?.(event);
+  if (!frame) frame = requestAnimationFrame(followPointer);
+}, { passive: true });
 stage.addEventListener("pointerleave", () => {
+  fluid?.release();
   chocolate?.release();
   easeTo(0, 0);
 });
