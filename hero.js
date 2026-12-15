@@ -54,7 +54,7 @@ async function revealHero() {
 
   stage.classList.add("is-loading");
   intro.hidden = false;
-  const artwork = [...stage.querySelectorAll(".product, .glass")];
+  const artwork = [...stage.querySelectorAll(".headline-art, .product, .glass")];
   const decoded = Promise.allSettled(artwork.map((image) => image.decode?.()));
   await Promise.all([
     wait(revealTiming.minimumLoad),
