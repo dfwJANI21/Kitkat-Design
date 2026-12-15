@@ -13,6 +13,7 @@
   <title>Have a break. Have a KitKat.</title>
   <link rel="icon" href="assets/kitkat-logo.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
+  <script src="chocolate.js" defer></script>
   <script src="hero.js" defer></script>
 </head>
 <body>
@@ -36,6 +37,7 @@
   </div>
 
   <div class="stage">
+    <canvas class="chocolate-trail" aria-hidden="true"></canvas>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="index.html" aria-label="KitKat home">
@@ -50,7 +52,9 @@
           <a href="https://www.kitkat.com/latest-news">The Break Room</a>
           <a href="https://www.kitkat.co.uk/products/new-in">Flavors</a>
         </nav>
-        <a class="buy-link button button-light" href="https://www.tesco.com/shop/en-GB/search?query=kitkat">Where to Buy</a>
+        <a class="buy-link button button-light" href="https://www.tesco.com/shop/en-GB/search?query=kitkat">
+          <span class="button-face"><span class="button-label">Where to Buy</span></span>
+        </a>
       </div>
     </header>
 
@@ -58,15 +62,19 @@
       <div class="hero-copy">
         <div class="hero-lettering">
           <h1 id="hero-title">
-            <span class="visually-hidden">Have a break. Have a KitKat.</span>
-            <img class="headline-line headline-top" src="assets/break-headline.webp" alt="" width="1320" height="472" fetchpriority="high">
-            <img class="headline-line headline-bottom" src="assets/break-headline.webp" alt="" width="1320" height="472">
+            <span class="headline-line headline-top">Have a</span>
+            <strong class="headline-line headline-break">break<span>.</span></strong>
+            <span class="headline-line headline-bottom">Have a KitKat.</span>
           </h1>
           <p>Crispy wafer fingers layered in smooth, creamy milk chocolate. Take a moment to snap, share, and savor your break.</p>
         </div>
         <div class="hero-actions">
-          <a class="button button-light" href="https://www.kitkat.co.uk/products/classic-range">Find Your Break</a>
-          <a class="button button-outline" href="https://www.kitkat.co.uk/products/new-in">Explore Flavors</a>
+          <a class="button button-light" href="https://www.kitkat.co.uk/products/classic-range">
+            <span class="button-face"><span class="button-label">Find Your Break <span aria-hidden="true">↗</span></span></span>
+          </a>
+          <a class="button button-outline" href="https://www.kitkat.co.uk/products/new-in">
+            <span class="button-face"><span class="button-label">Explore Flavors <span aria-hidden="true">↗</span></span></span>
+          </a>
         </div>
       </div>
 

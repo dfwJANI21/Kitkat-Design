@@ -54,7 +54,7 @@ async function revealHero() {
 
   stage.classList.add("is-loading");
   intro.hidden = false;
-  const artwork = [...stage.querySelectorAll(".headline-top, .product")];
+  const artwork = [...stage.querySelectorAll(".product, .glass")];
   const decoded = Promise.allSettled(artwork.map((image) => image.decode?.()));
   await Promise.all([
     wait(revealTiming.minimumLoad),
@@ -76,10 +76,14 @@ revealHero();
 
 const target = { x: 0, y: 0 };
 const follow = { x: 0, y: 0 };
+const chocolate = typeof LiquidChocolate === "function"
+  ? new LiquidChocolate(stage.querySelector(".chocolate-trail"))
+  : null;
 const depthLayers = [
   [stage.querySelector(".hero-lettering"), "text", 10, 7],
   [stage.querySelector(".product-depth"), "bar", 24, 16],
   [stage.querySelector(".glass-depth"), "glass", 37, 25],
+  [stage.querySelector(".hero-actions"), "actions", 7, 5],
 ];
 let frame = 0;
 let lastTime = 0;
@@ -98,20 +102,43 @@ function followPointer(time) {
   follow.x += (target.x - follow.x) * blend;
   follow.y += (target.y - follow.y) * blend;
 
-  if (Math.hypot(target.x - follow.x, target.y - follow.y) < .002) {
-    Object.assign(follow, target);
+  const settled = Math.hypot(target.x - follow.x, target.y - follow.y) < .002;
+  if (settled) Object.assign(follow, target);
+  drawDepth();
+
+  const trailIsVisible = chocolate?.draw(time);
+  if (settled && !trailIsVisible) {
     frame = 0;
     lastTime = 0;
   } else {
     frame = requestAnimationFrame(followPointer);
   }
-  drawDepth();
 }
 
 function easeTo(x, y) {
-  if (target.x === x && target.y === y) return;
   Object.assign(target, { x, y });
   if (!frame) frame = requestAnimationFrame(followPointer);
+}
+
+const magneticButtons = [...stage.querySelectorAll(".button")];
+
+function resetButton(link) {
+  link.style.removeProperty("--pull-x");
+  link.style.removeProperty("--pull-y");
+  link.style.removeProperty("--pour-x");
+}
+
+for (const link of magneticButtons) {
+  link.addEventListener("pointermove", (event) => {
+    if (!finePointer.matches || reduceMotion.matches || event.pointerType !== "mouse" || !intro.hidden) return;
+    const box = link.getBoundingClientRect();
+    const x = (event.clientX - box.left) / box.width - .5;
+    const y = (event.clientY - box.top) / box.height - .5;
+    link.style.setProperty("--pull-x", `${(x * 23).toFixed(2)}px`);
+    link.style.setProperty("--pull-y", `${(y * 14).toFixed(2)}px`);
+    link.style.setProperty("--pour-x", `${(50 + x * 65).toFixed(2)}%`);
+  }, { passive: true });
+  link.addEventListener("pointerleave", () => resetButton(link));
 }
 
 function stopTracking() {
@@ -121,14 +148,20 @@ function stopTracking() {
   Object.assign(target, { x: 0, y: 0 });
   Object.assign(follow, target);
   drawDepth();
+  chocolate?.clear();
+  magneticButtons.forEach(resetButton);
 }
 
 stage.addEventListener("pointermove", (event) => {
   if (!finePointer.matches || reduceMotion.matches || event.pointerType !== "mouse" || !intro.hidden) return;
+  chocolate?.move(event);
   const normalize = (position, size) => Math.max(-1, Math.min(1, 2 * position / size - 1));
   easeTo(normalize(event.clientX, window.innerWidth), normalize(event.clientY, window.innerHeight));
 }, { passive: true });
-stage.addEventListener("pointerleave", () => easeTo(0, 0));
+stage.addEventListener("pointerleave", () => {
+  chocolate?.release();
+  easeTo(0, 0);
+});
 window.addEventListener("blur", stopTracking);
 finePointer.addEventListener("change", stopTracking);
 reduceMotion.addEventListener("change", () => {
