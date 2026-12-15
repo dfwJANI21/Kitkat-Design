@@ -1,29 +1,37 @@
 const toggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector("#main-nav");
+const header = document.querySelector(".site-header");
+const menuLabel = toggle.querySelector(".menu-label");
 const mobileLayout = window.matchMedia("(max-width: 759px)");
 
-function closeMenu() {
-  toggle.setAttribute("aria-expanded", "false");
+function setMenu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+  menuLabel.textContent = open ? "Close" : "Menu";
 }
 
 toggle.hidden = false;
 toggle.addEventListener("click", () => {
-  const isOpen = toggle.getAttribute("aria-expanded") === "true";
-  toggle.setAttribute("aria-expanded", String(!isOpen));
+  setMenu(toggle.getAttribute("aria-expanded") !== "true");
 });
 
 navigation.addEventListener("click", (event) => {
-  if (event.target.closest("a") && mobileLayout.matches) closeMenu();
+  if (event.target.closest("a") && mobileLayout.matches) setMenu(false);
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && mobileLayout.matches && toggle.getAttribute("aria-expanded") === "true") {
-    closeMenu();
+    setMenu(false);
     toggle.focus();
   }
 });
 
-mobileLayout.addEventListener("change", closeMenu);
+function closeOutsideMenu(event) {
+  if (toggle.getAttribute("aria-expanded") === "true" && !header.contains(event.target)) setMenu(false);
+}
+
+document.addEventListener("pointerdown", closeOutsideMenu);
+document.addEventListener("focusin", closeOutsideMenu);
+mobileLayout.addEventListener("change", () => setMenu(false));
 
 const stage = document.querySelector(".stage");
 const intro = document.querySelector(".intro");
