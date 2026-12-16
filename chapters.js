@@ -1,192 +1,181 @@
 (() => {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const pinned = matchMedia("(min-width: 900px) and (min-height: 640px)");
   const root = document.documentElement;
-  const progressBar = document.querySelector(".reading-progress");
-  const range = document.querySelector(".range-chapter");
-  const sticky = range.querySelector(".range-sticky");
+  const stage = document.querySelector(".stage");
+  const scenes = [...document.querySelectorAll(".chapter-flow > section")];
+  const [range, craft, story, room] = scenes;
+  const cards = [...range.querySelectorAll(".range-card")];
   const gallery = range.querySelector(".range-gallery");
-  const track = range.querySelector(".range-track");
-  const cards = [...track.querySelectorAll(".range-card")];
   const controls = range.querySelector(".range-controls");
   const buttons = [...controls.querySelectorAll("button")];
-  const craft = document.querySelector(".craft-chapter");
-  const story = document.querySelector(".story-chapter");
-  const milestones = [...story.querySelectorAll(".story-years li")];
-  const breakRoom = document.querySelector(".break-chapter");
-  const footer = document.querySelector(".site-footer");
-  const clamp = (value) => Math.max(0, Math.min(1, value));
-  const lerp = (from, to, progress) => from + (to - from) * progress;
-  const px = (value) => `${value.toFixed(2)}px`;
-  const set = (target, property, value) => target.style.setProperty(property, value);
-
-  let bounds;
-  let frame = 0;
-  let lenis;
-  let trigger;
-  let breakTimeline;
-  let usePin;
-  let selected = -1;
-  let progressStops = [];
-  let distance = 0;
+  const years = [...story.querySelectorAll(".story-years li")];
+  const progress = document.querySelector(".reading-progress");
+  const stops = [1.2, 2.2, 3.2];
+  const starts = [.59, 3.88, 6, 8.97, Infinity];
+  const chapters = { main: 0, hero: 0, products: stops[0], inside: 4.5, story: 6.55, "break-room": 9.7 };
+  const motion = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 610px) and (min-width: 340px)");
+  let film;
+  let smooth;
+  let context;
+  let active = -1;
   controls.hidden = false;
 
-  function updateSelection(progress) {
-    const next = progressStops.reduce((closest, stop, index) =>
-      Math.abs(stop - progress) < Math.abs(progressStops[closest] - progress) ? index : closest, 0);
-    if (selected === next) return;
-    buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(index === next)));
-    selected = next;
+  function select(index) {
+    if (index === active) return;
+    active = index;
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+    range.style.setProperty("--range-fill", String((index + 1) / cards.length));
   }
 
-  function drawRange() {
-    const geometry = bounds.range;
-    const progress = usePin
-      ? clamp((scrollY - geometry.start) / (geometry.end - geometry.start))
-      : clamp(gallery.scrollLeft / Math.max(1, distance));
-    set(track, "--range-shift", px(usePin ? -distance * progress : 0));
-    set(range, "--range-fill", String(progress));
-    updateSelection(progress);
-    if (!reduced.matches) {
-      set(range, "--range-title-y", px(22 * (1 - sceneProgress(geometry, .94, .31))));
-      cards.forEach((card, index) => {
-        const focus = 1 - clamp(Math.abs(progress - progressStops[index]) * 1.6);
-        set(card, "--range-image-scale", (1.04 + .11 * focus).toFixed(3));
-      });
-    }
+  function jump(time, immediate = false) {
+    const { start, end } = film.scrollTrigger;
+    const top = start + (end - start) * time / film.duration();
+    if (smooth) smooth.scrollTo(top, { immediate, duration: .84 });
+    else window.scrollTo({ top, behavior: immediate ? "instant" : "smooth" });
   }
 
-  function sceneProgress(box, entry, exit) {
-    const start = box.top - innerHeight * entry;
-    const end = Math.max(start + 1, box.bottom - innerHeight * exit);
-    return clamp((scrollY - start) / (end - start));
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
+    if (film) jump(stops[index]);
+    else gallery.scrollLeft = (gallery.scrollWidth - gallery.clientWidth) * index / 2;
+  }));
+  gallery.addEventListener("scroll", () => {
+    if (!film) select(Math.round(2 * gallery.scrollLeft / Math.max(1, gallery.scrollWidth - gallery.clientWidth)));
+  });
+
+  function syncScenes() {
+    const time = this.time();
+    if (stage.inert !== (time > starts[0])) stage.inert = time > starts[0];
+    scenes.forEach((section, index) => {
+      const hidden = time <= starts[index] || time > starts[index + 1];
+      if (section.inert !== hidden) section.inert = hidden;
+    });
+    select(time < 1.7 ? 0 : time < 2.7 ? 1 : 2);
+    progress.style.setProperty("--reading-progress", this.progress());
   }
 
-  function drawChapters() {
-    if (reduced.matches) return;
-    const crafting = sceneProgress(bounds.craft, .92, .25);
-    set(craft, "--craft-title-y", px(42 * (1 - clamp(crafting * 2.2))));
-    set(craft, "--wafer-offset", px(lerp(30, -35, crafting)));
-    set(craft, "--pour-offset", px(lerp(58, -60, crafting)));
-    set(craft, "--wafer-zoom", lerp(1.29, 1.035, crafting).toFixed(3));
-    set(craft, "--pour-zoom", lerp(1.35, 1.08, crafting).toFixed(3));
-    set(craft, "--pour-mask", `${(26 * (1 - clamp(crafting * 2.65))).toFixed(2)}%`);
+  function buildFilm() {
+    const mobile = innerWidth < 900;
+    const tl = gsap.timeline({
+      defaults: { ease: "power2.inOut" },
+      onUpdate: syncScenes,
+      scrollTrigger: {
+        trigger: "#main", start: "top top", end: "bottom bottom", scrub: .18,
+        invalidateOnRefresh: true,
+      },
+    });
+    // The opening starts at the fracture in the hero bar.
+    const origin = mobile ? "51% 70%" : "72% 54%";
+    tl.to(".hero-art", { scale: 1.74, rotation: -9, transformOrigin: "51% 55%", duration: .87 }, 0)
+      .to(".hero-copy", { xPercent: -33, yPercent: -16, opacity: 0, duration: .67 }, 0)
+      .to(".site-header", { yPercent: -120, duration: .49 }, .04)
+      .set(range, { visibility: "visible" }, .1)
+      .fromTo(range, { clipPath: "circle(0% at " + origin + ")" },
+        { clipPath: "circle(125% at " + origin + ")", duration: .96 }, .1)
+      .from(".range-intro h2 span", { xPercent: i => i ? 90 : -90, stagger: .07, duration: .7 }, .17)
+      .from(".range-controls, .range-tail, .range-intro .chapter-label", { opacity: 0, y: 24, duration: .35 }, .74)
+      .set(stage, { visibility: "hidden" }, 1.09);
 
-    const history = sceneProgress(bounds.story, .76, .37);
-    set(story, "--archive-zoom", lerp(1.34, 1.065, history).toFixed(3));
-    set(story, "--archive-y", px(lerp(22, -10, history)));
-    set(story, "--story-line", String(clamp(history * 1.4)));
-    milestones.forEach((milestone, index) => {
-      const rowProgress = sceneProgress(bounds.years[index], .95, .63);
-      set(milestone, "--year-offset", px(24 * (1 - rowProgress)));
+    cards.forEach((card, i) => {
+      const at = stops[i];
+      const side = i % 2 ? -1 : 1;
+      tl.fromTo(card, { rotationY: -82 * side, rotationZ: 22 * side, z: -380, xPercent: 105 },
+        { rotationY: 0, rotationZ: -5 * side, z: 0, xPercent: 0, duration: .73, ease: "power1.inOut" }, at - .77)
+        .fromTo(card, { opacity: 0 }, { opacity: 1, duration: .18 }, at - .77);
+      if (i < 2) {
+        tl.to(card, { rotationY: 80 * side, rotationZ: -16 * side, xPercent: -105, z: -380, duration: .72, ease: "power1.inOut" }, at + .14)
+          .to(card, { opacity: 0, duration: .18 }, at + .68);
+      }
+    });
+    tl.to(range, { backgroundColor: "#f9aa53", color: "#5a1708", duration: .65 }, 1.36)
+      .to(range, { backgroundColor: "#40142c", color: "#ffdda5", duration: .65 }, 2.36)
+      .to(".range-intro h2 span", { xPercent: i => i ? -8 : 8, ease: "none", duration: 2.35 }, 1.15)
+      .to(".range-dark .range-card-copy, .range-tail, .range-controls", { opacity: 0, duration: .35 }, 3.39)
+      .to(".range-dark", { rotationZ: 0, scale: 3.9, duration: .92 }, 3.32)
+      .set(craft, { visibility: "visible" }, 3.52)
+      .set(".craft-heading", { opacity: 0 }, 3.52)
+      .to(".craft-heading", { opacity: 1, duration: .18 }, 4.13)
+      .fromTo(craft, { clipPath: "inset(48% 49% round 10vw)" },
+        { clipPath: "inset(0% 0% round 0vw)", duration: .84 }, 3.52)
+      .set(range, { visibility: "hidden" }, 4.38)
+      .fromTo(".craft-wafer img", { scale: 1.58 }, { scale: 1, duration: 1.37, ease: "none" }, 3.65)
+      .fromTo(".craft-heading h2 > *", { xPercent: -65, skewX: -17, opacity: 0 },
+        { xPercent: 0, skewX: 0, opacity: 1, stagger: .085, duration: .42 }, 4.05)
+      .from(".craft-notes p:first-child", { autoAlpha: 0, y: 36, duration: .38 }, 4.07)
+      .fromTo(".craft-chocolate", { clipPath: "polygon(0 0,100% 0,100% 0,70% 0,44% 0,22% 0,0 0)" },
+        { clipPath: "polygon(0 0,100% 0,100% 122%,70% 153%,44% 100%,22% 142%,0 113%)", duration: .92 }, 4.67)
+      .to(".craft-notes p:first-child", { autoAlpha: 0, y: -32, duration: .26 }, 4.77)
+      .from(".craft-notes p:last-child", { autoAlpha: 0, y: 32, duration: .26 }, 5.04)
+      .to(".craft-chocolate img", { scale: 1.34, transformOrigin: "64% 34%", duration: 1.36 }, 4.85)
+      .to(".craft-heading h2 em", { xPercent: 8, duration: .85 }, 4.71)
+      .set(story, { visibility: "visible" }, 5.65)
+      .fromTo(story, { clipPath: "inset(0 50%)" }, { clipPath: "inset(0 0%)", duration: .8 }, 5.65)
+      .set(craft, { visibility: "hidden" }, 6.46)
+      .from(".story-visual", { yPercent: 70, rotation: -12, duration: .67 }, 5.77)
+      .from(".story-copy", { xPercent: 40, autoAlpha: 0, duration: .47 }, 5.97)
+      .fromTo(".story-visual img", { scale: 1.07, xPercent: 0 },
+        { scale: 1.6, xPercent: -13, duration: 2.64, ease: "none" }, 6);
+
+    years.forEach((year, i) => {
+      const at = 6.52 + i * .88;
+      tl.fromTo(year, { yPercent: 58, autoAlpha: 0, rotationX: -65 },
+        { yPercent: 0, autoAlpha: 1, rotationX: 0, duration: .44 }, at - .4);
+      if (i < 2) tl.to(year, { yPercent: -55, autoAlpha: 0, rotationX: 65, duration: .34 }, at + .21);
     });
 
-    if (!breakTimeline) {
-      const takingABreak = sceneProgress(bounds.breakRoom, .96, .29);
-      set(breakRoom, "--break-mask", `${(33 * (1 - clamp(takingABreak * 1.85))).toFixed(2)}%`);
-      set(breakRoom, "--break-zoom", lerp(1.32, 1.075, takingABreak).toFixed(3));
-      set(breakRoom, "--break-photo-y", px(lerp(19, -12, takingABreak)));
-      set(breakRoom, "--break-copy-y", px(lerp(60, -16, takingABreak)));
-    }
-
-    const closing = sceneProgress(bounds.footer, 1, .96);
-    set(footer, "--footer-alpha", lerp(.68, 1, closing).toFixed(3));
-    set(footer, "--footer-y", px(18 * (1 - closing)));
+    tl.set(room, { visibility: "visible" }, 8.6)
+      .fromTo(room, { clipPath: "inset(37% 42% round 50%)", scale: .68 },
+        { clipPath: "inset(0% 0% round 0%)", scale: 1, duration: .93 }, 8.6)
+      .to(".story-visual", { rotation: 10, scale: .7, duration: .68 }, 8.56)
+      .fromTo(".break-photo img", { scale: 1.65 }, { scale: 1, duration: 1.4 }, 8.6)
+      .from(".break-copy > *", { autoAlpha: 0, yPercent: 95, stagger: .07, duration: .51 }, 9.05)
+      .set(story, { visibility: "hidden" }, 9.55);
+    gsap.from(".footer-main > *", { yPercent: 65, stagger: .15, scrollTrigger: {
+      trigger: ".site-footer", start: "top bottom", end: "bottom bottom", scrub: true,
+    } });
+    syncScenes.call(tl);
+    return tl;
   }
 
-  function draw() {
-    frame = 0;
-    if (!bounds) return;
-    set(progressBar, "--reading-progress", String(clamp(scrollY / Math.max(1, bounds.pageHeight))));
-    drawRange();
-    drawChapters();
-  }
-
-  function queueDraw() {
-    if (!frame) frame = requestAnimationFrame(draw);
-  }
-
-  function measure() {
-    const pageBox = (element) => {
-      const rect = element.getBoundingClientRect();
-      return { top: rect.top + scrollY, bottom: rect.bottom + scrollY };
-    };
-    const rangeBox = pageBox(range);
-    const padding = getComputedStyle(range);
-    const stickyTop = usePin ? parseFloat(getComputedStyle(sticky).top) || 0 : 0;
-    rangeBox.start = rangeBox.top + parseFloat(padding.paddingTop) - stickyTop;
-    rangeBox.end = Math.max(rangeBox.start + 1, rangeBox.bottom - parseFloat(padding.paddingBottom) - sticky.offsetHeight - stickyTop);
-    distance = Math.max(0, track.scrollWidth - gallery.clientWidth);
-    const origin = cards[0].offsetLeft;
-    const delta = cards.at(-1).offsetLeft - origin;
-    progressStops = cards.map((card) => (card.offsetLeft - origin) / Math.max(1, delta));
-    bounds = {
-      pageHeight: root.scrollHeight - innerHeight,
-      range: rangeBox,
-      craft: pageBox(craft),
-      story: pageBox(story),
-      years: milestones.map(pageBox),
-      breakRoom: pageBox(breakRoom),
-      footer: pageBox(footer),
-    };
-    queueDraw();
-  }
-
-  function goToCard(index) {
-    const fraction = progressStops[index];
-    if (!usePin) {
-      gallery.scrollTo({ left: distance * fraction, behavior: reduced.matches ? "auto" : "smooth" });
+  function setup() {
+    const current = film?.time();
+    context?.revert();
+    smooth?.destroy();
+    smooth = film = null;
+    [stage, ...scenes].forEach(section => { section.inert = false; });
+    const enabled = motion.matches && window.gsap && window.ScrollTrigger;
+    root.classList.toggle("film-on", Boolean(enabled));
+    gallery.tabIndex = enabled ? -1 : 0;
+    gallery.scrollLeft = 0;
+    select(0);
+    if (!enabled) {
+      progress.style.removeProperty("--reading-progress");
       return;
     }
-    const target = lerp(bounds.range.start, bounds.range.end, fraction);
-    if (lenis) lenis.scrollTo(target);
-    else window.scrollTo({ top: target, behavior: "smooth" });
-  }
-
-  buttons.forEach((button, index) => button.addEventListener("click", () => goToCard(index)));
-  gallery.addEventListener("scroll", queueDraw, { passive: true });
-  window.addEventListener("scroll", () => { if (!trigger) queueDraw(); }, { passive: true });
-  window.addEventListener("resize", measure, { passive: true });
-
-  function motionSettings() {
-    const wasPinned = usePin;
-    usePin = pinned.matches && !reduced.matches;
-    root.classList.toggle("chapter-motion", usePin);
-    if (wasPinned !== usePin && usePin) gallery.scrollLeft = 0;
-
-    lenis?.destroy();
-    lenis = undefined;
-    trigger?.kill();
-    trigger = undefined;
-    breakTimeline?.revert();
-    breakTimeline = undefined;
-    if (reduced.matches) {
-      [range, craft, story, breakRoom, footer, ...cards, ...milestones].forEach((element) => element.removeAttribute("style"));
-    } else {
-      if (typeof Lenis === "function") lenis = new Lenis({ autoRaf: true, anchors: true, lerp: .115, smoothWheel: true });
-      if (window.gsap && window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
-        lenis?.on("scroll", ScrollTrigger.update);
-        trigger = ScrollTrigger.create({ start: 0, end: "max", onUpdate: queueDraw, onRefresh: measure });
-        breakTimeline = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: breakRoom, start: "top 96%", end: "bottom 29%", scrub: .55 },
-        });
-        breakTimeline
-          .addLabel("open")
-          .fromTo(breakRoom, { "--break-mask": "33%" }, { "--break-mask": "0%", duration: .54 }, "open")
-          .fromTo(breakRoom, { "--break-zoom": 1.32, "--break-photo-y": "19px" },
-            { "--break-zoom": 1.075, "--break-photo-y": "-12px", duration: 1 }, "open")
-          .fromTo(breakRoom, { "--break-copy-y": "55px" },
-            { "--break-copy-y": "-16px", duration: .93 }, "open+=.07");
-      }
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Lenis) {
+      smooth = new Lenis({ autoRaf: true, lerp: .14 });
+      smooth.on("scroll", ScrollTrigger.update);
     }
-    measure();
+    context = gsap.context(() => { film = buildFilm(); });
+    ScrollTrigger.refresh();
+    const time = current ?? chapters[location.hash.slice(1)];
+    if (time !== undefined) jump(time, true);
   }
 
-  reduced.addEventListener("change", motionSettings);
-  pinned.addEventListener("change", motionSettings);
-  document.fonts?.ready.then(measure);
-  new ResizeObserver(measure).observe(document.body);
-  motionSettings();
+  document.addEventListener("click", event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!film || !link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const id = link.hash.slice(1);
+    if (!Object.hasOwn(chapters, id)) return;
+    event.preventDefault();
+    history.pushState(null, "", link.hash);
+    jump(chapters[id]);
+    if (id === "hero") document.getElementById(id).focus({ preventScroll: true });
+  });
+  window.addEventListener("hashchange", () => {
+    const time = chapters[location.hash.slice(1)];
+    if (film && time !== undefined) jump(time);
+  });
+  motion.addEventListener("change", setup);
+  matchMedia("(max-width: 899px)").addEventListener("change", setup);
+  setup();
 })();
