@@ -13,9 +13,15 @@
   <title>Have a break. Have a KitKat.</title>
   <link rel="icon" href="assets/kitkat-logo.webp" type="image/webp">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="chapters.css">
   <script src="chocolate.js" defer></script>
   <script src="splash-cursor.js" defer></script>
   <script src="hero.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="chapters.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#hero">Skip to content</a>
@@ -37,10 +43,12 @@
     </div>
   </div>
 
+  <div class="reading-progress" aria-hidden="true"></div>
+  <main id="main" tabindex="-1">
   <div class="stage">
     <canvas class="chocolate-trail" aria-hidden="true"></canvas>
     <canvas class="chocolate-trail splash-cursor" aria-hidden="true"></canvas>
-    <header class="site-header">
+    <header class="site-header" role="banner">
       <div class="header-inner">
         <a class="brand" href="index.html" aria-label="KitKat home">
           <img src="assets/kitkat-logo.webp" alt="" width="208" height="141">
@@ -50,10 +58,10 @@
           <span class="menu-label">Menu</span>
         </button>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-          <a href="https://www.kitkat.co.uk/products">Products</a>
-          <a href="https://www.kitkat.co.uk/products/new-in">Flavors</a>
-          <a href="https://www.kitkat.com/kitkat-history">Our Story</a>
-          <a href="https://www.kitkat.com/latest-news">The Break Room</a>
+          <a href="#products">Products</a>
+          <a href="#inside">Inside the Bar</a>
+          <a href="#story">Our Story</a>
+          <a href="#break-room">The Break Room</a>
         </nav>
         <a class="buy-link button button-light" href="https://www.tesco.com/shop/en-GB/search?query=kitkat">
           <span class="button-face"><span class="button-label">Where to Buy <span class="buy-arrow" aria-hidden="true">↗</span></span></span>
@@ -61,7 +69,7 @@
       </div>
     </header>
 
-    <main class="hero" id="hero" tabindex="-1" aria-labelledby="hero-title">
+    <section class="hero" id="hero" tabindex="-1" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="hero-lettering">
           <h1 id="hero-title">
@@ -70,10 +78,10 @@
           <p>Crispy wafer fingers layered in smooth, creamy milk chocolate. Take a moment to snap, share, and savor your break.</p>
         </div>
         <div class="hero-actions">
-          <a class="button button-light" href="https://www.kitkat.co.uk/products/classic-range">
+          <a class="button button-light" href="#break-room">
             <span class="button-face"><span class="button-label">Find Your Break <span aria-hidden="true">↗</span></span></span>
           </a>
-          <a class="button button-outline" href="https://www.kitkat.co.uk/products/new-in">
+          <a class="button button-outline" href="#products">
             <span class="button-face"><span class="button-label">Explore Flavors <span aria-hidden="true">↗</span></span></span>
           </a>
         </div>
@@ -90,7 +98,122 @@
           <img class="glass" src="assets/chocolate-glass.webp" alt="" width="205" height="258">
         </div>
       </div>
-    </main>
+    </section>
   </div>
+  <div class="chapter-flow">
+    <section class="range-chapter" id="products" aria-labelledby="range-title">
+      <div class="range-sticky">
+        <div class="chapter-wrap range-intro">
+          <div>
+            <p class="chapter-label">The KitKat range</p>
+            <h2 class="chapter-title" id="range-title">Find your break.</h2>
+          </div>
+          <div class="range-controls" role="group" aria-label="Choose a KitKat" hidden>
+            <button type="button" aria-controls="range-gallery" data-range-index="0">Original</button>
+            <button type="button" aria-controls="range-gallery" data-range-index="1">Chunky</button>
+            <button type="button" aria-controls="range-gallery" data-range-index="2">Dark</button>
+          </div>
+        </div>
+        <div class="range-gallery" id="range-gallery" role="region" aria-label="KitKat products" tabindex="0" data-lenis-prevent-horizontal>
+          <div class="range-track">
+            <article class="range-card range-original">
+              <img src="assets/range-original.webp" alt="Four milk chocolate wafer fingers with one broken piece" width="720" height="720" loading="lazy">
+              <div class="range-card-copy"><h3>Original</h3><p>Four crisp wafer fingers in smooth milk chocolate.</p></div>
+            </article>
+            <article class="range-card range-chunky">
+              <img src="assets/range-chunky.webp" alt="A thick chocolate wafer bar snapped open" width="720" height="720" loading="lazy">
+              <div class="range-card-copy"><h3>Chunky</h3><p>A thicker bar with a big, crisp wafer bite.</p></div>
+            </article>
+            <article class="range-card range-dark">
+              <img src="assets/range-dark.webp" alt="Broken dark chocolate wafer fingers" width="720" height="720" loading="lazy">
+              <div class="range-card-copy"><h3>Dark</h3><p>The classic crispy wafer with a dark chocolate finish.</p></div>
+            </article>
+          </div>
+        </div>
+        <div class="chapter-wrap range-tail">
+          <div class="range-progress" aria-hidden="true"><span></span></div>
+          <a class="chapter-link" href="https://www.kitkat.co.uk/products">Explore the full range <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft-chapter" id="inside" aria-labelledby="craft-title">
+      <div class="chapter-wrap craft-heading">
+        <p class="chapter-label">Inside the bar</p>
+        <h2 class="chapter-title" id="craft-title">Made to <em>snap.</em></h2>
+      </div>
+      <div class="chapter-wrap">
+        <div class="craft-visual">
+          <figure class="craft-wafer">
+            <img src="assets/wafer-macro.webp" alt="Close-up of crisp wafer layers inside a chocolate bar" width="764" height="506" loading="lazy">
+          </figure>
+          <figure class="craft-chocolate">
+            <img src="assets/chocolate-pour.webp" alt="Glossy milk chocolate flowing over layers of wafer" width="764" height="506" loading="lazy">
+          </figure>
+        </div>
+        <div class="craft-notes">
+          <p><strong>The wafer</strong> Thin, crisp layers give each finger its crunch.</p>
+          <p><strong>The chocolate</strong> A smooth coating gives way as the wafer snaps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-chapter" id="story" aria-labelledby="story-title">
+      <div class="chapter-wrap story-layout">
+        <div class="story-visual">
+          <figure>
+            <img src="assets/wrapper-archive.webp" alt="An editorial still life of red paper and foil-wrapped chocolate" width="764" height="508" loading="lazy">
+          </figure>
+        </div>
+        <div class="story-copy">
+          <p class="chapter-label">The KitKat story</p>
+          <h2 class="chapter-title" id="story-title">A break since <em>1935.</em></h2>
+          <ol class="story-years">
+            <li><span class="story-year">1935</span><div><h3>It started in York</h3><p>Rowntree’s launched the chocolate-covered wafer as Chocolate Crisp.</p></div></li>
+            <li><span class="story-year">1958</span><div><h3>The slogan takes hold</h3><p>“Have a break, have a KitKat” turned the snap into a ritual.</p></div></li>
+            <li><span class="story-year">Today</span><div><h3>Breaks around the world</h3><p>The original wafer lives alongside regional flavors and new ways to snap and share.</p></div></li>
+          </ol>
+          <a class="chapter-link" href="https://www.kitkat.com/kitkat-history">Read the KitKat story <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="break-chapter" id="break-room" aria-labelledby="break-title">
+      <div class="break-photo">
+        <img src="assets/shared-break.webp" alt="Two people sharing chocolate wafer fingers over coffee" width="764" height="508" loading="lazy">
+      </div>
+      <div class="chapter-wrap break-copy">
+        <p class="chapter-label">The Break Room</p>
+        <h2 class="chapter-title" id="break-title">Make time<br>for a <em>break.</em></h2>
+        <p>Put the day on pause, snap off a finger, and share one if you’re feeling generous.</p>
+        <a class="chapter-link" href="https://www.kitkat.com/latest-news">Visit the Break Room <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="chapter-wrap">
+      <div class="footer-main">
+        <a class="footer-logo" href="#main" aria-label="KitKat, back to the top">
+          <img src="assets/kitkat-logo.webp" alt="" width="208" height="141">
+        </a>
+        <nav aria-label="Explore KitKat">
+          <a href="#products">Products</a>
+          <a href="#inside">Inside the Bar</a>
+          <a href="#story">Our Story</a>
+          <a href="#break-room">The Break Room</a>
+        </nav>
+        <div class="footer-resources">
+          <a href="https://www.tesco.com/shop/en-GB/search?query=kitkat">Where to Buy <span aria-hidden="true">↗</span></a>
+          <a href="https://www.kitkat.com/contact">Contact KitKat <span aria-hidden="true">↗</span></a>
+          <a href="https://www.instagram.com/kitkat/">Instagram <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>KitKat concept site</p>
+        <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

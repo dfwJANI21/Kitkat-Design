@@ -198,6 +198,9 @@ stage.addEventListener("pointerleave", () => {
   easeTo(0, 0);
 });
 window.addEventListener("blur", stopTracking);
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) stopTracking();
+}).observe(stage);
 finePointer.addEventListener("change", stopTracking);
 reduceMotion.addEventListener("change", () => {
   if (reduceMotion.matches) {
