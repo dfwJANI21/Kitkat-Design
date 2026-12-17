@@ -15,30 +15,37 @@
   const video = race.querySelector("video");
   const wall = { index: 0 };
   const last = stops.at(-1);
-  let target = 0;
-
-  // Coalesce rapid wheel input while the previous frame is decoding.
-  function seek() {
-    if (video.controls || video.seeking || !video.readyState || !video.seekable.length) return;
-    if (video.seekable.end(0) >= target && Math.abs(video.currentTime - target) > .016) {
-      video.currentTime = target;
+  // Coalesce scroll updates while decoding, including on hosts without range support.
+  function scrubVideo(media) {
+    let target = 0;
+    let started = false;
+    function seek() {
+      if (media.controls || media.seeking || !media.readyState || !media.seekable.length) return;
+      if (media.seekable.end(0) >= target && Math.abs(media.currentTime - target) > .016) {
+        media.currentTime = target;
+      }
     }
-  }
-  // Buffer the short film once so reverse seeking also works on hosts without byte ranges.
-  let buffering = false;
-  async function bufferFilm() {
-    buffering = true;
-    if (location.protocol.startsWith("http")) {
-      try {
-        const response = await fetch(video.src);
-        if (response.ok) video.src = URL.createObjectURL(await response.blob());
-      } catch { /* Let the media element retry the original URL. */ }
+    async function load() {
+      started = true;
+      if (location.protocol.startsWith("http")) {
+        try {
+          const response = await fetch(media.src);
+          if (response.ok) media.src = URL.createObjectURL(await response.blob());
+        } catch { /* Let the media element retry the original URL. */ }
+      }
+      media.preload = "auto";
+      media.load();
     }
-    video.preload = "auto";
-    video.load();
+    media.addEventListener("seeked", seek);
+    media.addEventListener("loadeddata", seek);
+    return seconds => {
+      target = seconds;
+      if (!started) load();
+      else seek();
+    };
   }
-  video.addEventListener("seeked", seek);
-  video.addEventListener("loadeddata", seek);
+  const scrubRace = scrubVideo(video);
+  const scrubCan = scrubVideo(document.querySelector(".can-shell video"));
 
   function arrange() {
     const radius = cards[0].offsetWidth * 2.5;
@@ -191,11 +198,10 @@
         else archiveLinks[i].removeAttribute("aria-current");
       });
     }
-    if (time > 1.1 && !buffering) bufferFilm();
-    target = time <= 5.72 ? Math.max(0, (time - 3.36) * 15 / (5.72 - 3.36))
+    const target = time <= 5.72 ? Math.max(0, (time - 3.36) * 15 / (5.72 - 3.36))
       : Math.min(20, 15 + (time - 5.72) * 5 / .74);
     race.style.setProperty("--lap", target / 20);
-    seek();
+    if (time > 1.1 || video.readyState) scrubRace(target);
     progress.style.setProperty("--reading-progress", this.progress());
   }
 
@@ -315,9 +321,21 @@
     });
     tl.from(".break-finish > *", { rotation: i => i ? 12 : -12, scale: .83, stagger: .06, duration: .63 }, 13.31)
       .to(".break-finish img", { scale: 1.08, duration: .38 }, 13.62);
-    gsap.from(".footer-main > *", { yPercent: 65, stagger: .15, scrollTrigger: {
-      trigger: ".site-footer", start: "top bottom", end: "bottom bottom", scrub: true,
-    } });
+    const roll = { seconds: 0 };
+    const footer = gsap.timeline({
+      scrollTrigger: {
+        trigger: ".site-footer", start: "top bottom", end: "bottom bottom",
+        scrub: .62, invalidateOnRefresh: true,
+      },
+    });
+    footer.fromTo(".can-shell", {
+      y: () => document.querySelector(".site-footer").offsetHeight * .63, rotation: -3,
+    }, { y: 0, rotation: 0, duration: .94, ease: "power1.out" }, 0)
+      .to(roll, { seconds: 2.16, duration: .68, ease: "none",
+        onUpdate: () => scrubCan(roll.seconds) }, .26)
+      .fromTo(".can-shell", { "--label-opacity": 0 }, { "--label-opacity": 1, duration: .16 }, .84)
+      .from(".footer-can nav", { opacity: 0, y: 14, duration: .2 }, .8)
+      .from(".footer-logo, .footer-resources", { opacity: 0, y: 20, duration: .4 }, .4);
     syncScenes.call(tl);
     return tl;
   }
