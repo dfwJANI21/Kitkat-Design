@@ -219,7 +219,12 @@
     }
     gsap.registerPlugin(ScrollTrigger);
     if (window.Lenis) {
-      smooth = new Lenis({ autoRaf: true, lerp: .14 });
+      smooth = new Lenis({
+        autoRaf: true,
+        smoothWheel: true,
+        wheelMultiplier: .6,
+        lerp: .085,
+      });
       smooth.on("scroll", ScrollTrigger.update);
     }
     context = gsap.context(() => { film = buildFilm(); });
