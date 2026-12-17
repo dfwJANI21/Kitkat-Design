@@ -54,6 +54,10 @@
   }
   const starts = [.59, 3.64, 6.09, 8.97, Infinity];
   const chapters = { main: 0, hero: 0, products: stops[0], f1: 3.99, inside: 3.99, story: 6.55, "break-room": 9.7 };
+  const archiveLinks = [...story.querySelectorAll(".archive-head a")];
+  const dates = [chapters.story, 7.4, 8.28];
+  years.forEach((year, i) => { chapters[year.id] = dates[i]; });
+  let currentEra = -1;
   const motion = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 610px) and (min-width: 340px)");
   let film;
   let smooth;
@@ -117,6 +121,15 @@
       const hidden = time <= starts[index] || time > starts[index + 1];
       if (section.inert !== hidden) section.inert = hidden;
     });
+    const era = time < 6.98 ? 0 : time < 7.84 ? 1 : 2;
+    if (era !== currentEra) {
+      currentEra = era;
+      years.forEach((year, i) => {
+        year.setAttribute("aria-hidden", String(i !== era));
+        if (i === era) archiveLinks[i].setAttribute("aria-current", "step");
+        else archiveLinks[i].removeAttribute("aria-current");
+      });
+    }
     if (time > 1.1 && !buffering) bufferFilm();
     target = time <= 5.72 ? Math.max(0, (time - 3.36) * 15 / (5.72 - 3.36))
       : Math.min(20, 15 + (time - 5.72) * 5 / .74);
@@ -171,23 +184,38 @@
       .set(story, { visibility: "visible" }, 5.72)
       .to(race, { yPercent: -100, ease: "power2.in", duration: .74 }, 5.72)
       .fromTo(story, { yPercent: 100 }, { yPercent: 0, ease: "power2.in", duration: .74 }, 5.72)
-      .set(race, { visibility: "hidden" }, 6.46)
-      .from(".story-visual", { yPercent: 70, rotation: -12, duration: .67 }, 5.77)
-      .from(".story-copy", { xPercent: 40, autoAlpha: 0, duration: .47 }, 5.97)
-      .fromTo(".story-visual img", { scale: 1.07, xPercent: 0 },
-        { scale: 1.6, xPercent: -13, duration: 2.64, ease: "none" }, 6);
+      .set(race, { visibility: "hidden" }, 6.46);
 
+    // Slide a torn edge across the previous print. Each print stays opaque
+    // underneath so reversing through the tear never exposes a blank frame.
+    const edge = [0, 2, -1, 2, 0, 3, 0, 2, -1, 2, -2, 1, 0, 3, 0, -1, 2, -2, 1, 0];
+    function tear(x) {
+      const points = edge.map((n, i) => (x + n - i) + "% " + (100 * i / (edge.length - 1)) + "%");
+      return "polygon(" + points.join(",") + ", 130% 100%, 130% 0%)";
+    }
     years.forEach((year, i) => {
-      const at = 6.52 + i * .88;
-      tl.fromTo(year, { yPercent: 58, autoAlpha: 0, rotationX: -65 },
-        { yPercent: 0, autoAlpha: 1, rotationX: 0, duration: .44 }, at - .4);
-      if (i < 2) tl.to(year, { yPercent: -55, autoAlpha: 0, rotationX: 65, duration: .34 }, at + .21);
+      const at = dates[i] - .67;
+      const tilt = parseFloat(getComputedStyle(year).getPropertyValue('--tilt'));
+      if (i) {
+        tl.fromTo(year, { clipPath: tear(123) }, { clipPath: tear(-4), duration: .55 }, at)
+          .to(years[i-1].querySelector("figure"), { xPercent: -6, rotation: -4, duration: .52 }, at)
+          .to(years[i-1].querySelectorAll(".archive-date span"),
+            { yPercent: -115, stagger: .025, duration: .32 }, at + .18);
+      }
+      tl.fromTo(year.querySelectorAll(".archive-date span"), { yPercent: 118 },
+        { yPercent: 0, duration: .38, stagger: .048, ease: "power3.out" }, at + .12)
+        .fromTo(year.querySelector("figure"),
+          { xPercent: i ? 70 : 0, yPercent: i ? 16 : 80, rotation: i === 1 ? 24 : -22, scale: .74 },
+          { xPercent: 0, yPercent: 0, rotation: tilt, scale: 1, ease: "power3.out", duration: .52 }, at + .08)
+        .fromTo(year.querySelectorAll("h3,p"), { clipPath: "inset(0% 0% 100% 0%)", y: 18 },
+          { clipPath: "inset(-10% -6% -10% -6%)", y: 0, stagger: .055, duration: .27 }, at + .34)
+        .fromTo(year.querySelector("img"), { scale: .97 }, { scale: 1.045, ease: "none", duration: .72 }, at + .3);
     });
-
-    tl.set(room, { visibility: "visible" }, 8.6)
-      .fromTo(room, { clipPath: "inset(37% 42% round 50%)", scale: .68 },
-        { clipPath: "inset(0% 0% round 0%)", scale: 1, duration: .93 }, 8.6)
-      .to(".story-visual", { rotation: 10, scale: .7, duration: .68 }, 8.56)
+    tl.to(".archive-head nav", { color: "#fff0d6", duration: .09 }, 6.90)
+      .to(story, { color: "#fff0d6", duration: .09 }, 7.02)
+      .set(room, { visibility: "visible" }, 8.6)
+      .fromTo(room, { clipPath: tear(123) }, { clipPath: tear(-4), duration: .93 }, 8.6)
+      .to("#year-1958 figure", { rotation: 19, scale: 1.42, xPercent: -32, duration: .7 }, 8.56)
       .fromTo(".break-photo img", { scale: 1.65 }, { scale: 1, duration: 1.4 }, 8.6)
       .from(".break-copy > *", { autoAlpha: 0, yPercent: 95, stagger: .07, duration: .51 }, 9.05)
       .set(story, { visibility: "hidden" }, 9.55);
@@ -213,7 +241,10 @@
     cards.forEach(card => { card.style.transform = card.style.visibility = ""; });
     active = -1;
     select(0);
+    currentEra = -1;
     if (!enabled) {
+      years.forEach(year => year.removeAttribute("aria-hidden"));
+      archiveLinks.forEach(link => link.removeAttribute("aria-current"));
       progress.style.removeProperty("--reading-progress");
       return;
     }

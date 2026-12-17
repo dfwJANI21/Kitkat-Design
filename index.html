@@ -181,23 +181,42 @@
     </section>
 
     <section class="story-chapter" id="story" aria-labelledby="story-title">
-      <div class="chapter-wrap story-layout">
-        <div class="story-visual">
-          <figure>
-            <img src="assets/wrapper-archive.webp" alt="An editorial still life of red paper and foil-wrapped chocolate" width="764" height="508" loading="lazy">
-          </figure>
-        </div>
-        <div class="story-copy">
-          <p class="chapter-label">The KitKat story</p>
-          <h2 class="chapter-title" id="story-title">Through the years.</h2>
-          <ol class="story-years">
-            <li><span class="story-year">1935</span><div><h3>It started in York</h3><p>Rowntree’s launched the chocolate-covered wafer as Chocolate Crisp.</p></div></li>
-            <li><span class="story-year">1958</span><div><h3>The slogan takes hold</h3><p>“Have a break, have a KitKat” turned the snap into a ritual.</p></div></li>
-            <li><span class="story-year">Today</span><div><h3>Breaks around the world</h3><p>The original wafer lives alongside regional flavors and new ways to snap and share.</p></div></li>
-          </ol>
-          <a class="chapter-link" href="https://www.kitkat.com/kitkat-history">Read the KitKat story <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
+      <header class="archive-head">
+        <h2 id="story-title">Our story</h2>
+        <nav aria-label="Jump to a year">
+          <a href="#year-1935">1935</a>
+          <a href="#year-1942">1942</a>
+          <a href="#year-1958">1958</a>
+        </nav>
+      </header>
+      <!-- Artwork from https://www.kitkat.com/kitkat-history -->
+      <ol class="story-years">
+        <li id="year-1935">
+          <div class="archive-copy">
+            <div class="archive-date" aria-label="1935"><span aria-hidden="true">1</span><span aria-hidden="true">9</span><span aria-hidden="true">3</span><span aria-hidden="true">5</span></div>
+            <h3>Four fingers, two pence.</h3>
+            <p>Rowntree’s sold its first four-finger wafer in York as Chocolate Crisp. The price was printed right on the foil.</p>
+          </div>
+          <figure><img src="assets/crisp-1935.webp" alt="Original red Rowntree’s Chocolate Crisp wrapper marked 2d"></figure>
+        </li>
+        <li id="year-1942">
+          <div class="archive-copy">
+            <div class="archive-date" aria-label="1942"><span aria-hidden="true">1</span><span aria-hidden="true">9</span><span aria-hidden="true">4</span><span aria-hidden="true">2</span></div>
+            <h3>The year red went blue.</h3>
+            <p>Wartime milk shortages meant a switch to plain chocolate. A blue wrapper explained the change to customers.</p>
+          </div>
+          <figure><img src="assets/blue-1942.webp" alt="Blue wartime KitKat wrapper explaining the milk shortage"></figure>
+        </li>
+        <li id="year-1958">
+          <div class="archive-copy">
+            <div class="archive-date" aria-label="1958"><span aria-hidden="true">1</span><span aria-hidden="true">9</span><span aria-hidden="true">5</span><span aria-hidden="true">8</span></div>
+            <h3>A line that stuck.</h3>
+            <p>Four TV ads and a print campaign introduced the line we still use today. “Have a break, have a KitKat.”</p>
+          </div>
+          <figure><img src="assets/print-ad.webp" alt="Vintage KitKat advert showing a man at a desk and two giant pieces of wafer"></figure>
+        </li>
+      </ol>
+      <a class="archive-source chapter-link" href="https://www.kitkat.com/kitkat-history">Explore the full history <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="break-chapter" id="break-room" aria-labelledby="break-title">
