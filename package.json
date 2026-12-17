@@ -1,0 +1,11 @@
+{
+  "name": "kitkat-design",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "vendor:motion": "node -e \"require('fs').copyFileSync('node_modules/motion/dist/motion.js','vendor/motion.js')\""
+  },
+  "dependencies": {
+    "motion": "^15.0.3"
+  }
+}
