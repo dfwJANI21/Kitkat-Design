@@ -422,6 +422,7 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
   background: url(assets/red-foil.webp) center/cover;
   mix-blend-mode: luminosity;
   opacity: .075;
+  mask-image: linear-gradient(#000 80%, transparent);
   z-index: -1;
 }
 .break-map { display: grid; justify-items: center; padding: 6vw 0; gap: 12vw; }

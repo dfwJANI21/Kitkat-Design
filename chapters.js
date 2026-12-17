@@ -3,6 +3,7 @@
   const stage = document.querySelector(".stage");
   const scenes = [...document.querySelectorAll(".chapter-flow > section")];
   const [range, race, story, room] = scenes;
+  const finish = room.querySelector(".break-finish");
   const cards = [...range.querySelectorAll(".range-card")];
   const gallery = range.querySelector(".range-gallery");
   const controls = range.querySelector(".range-controls");
@@ -121,6 +122,7 @@
       const hidden = time <= starts[index] || time > starts[index + 1];
       if (section.inert !== hidden) section.inert = hidden;
     });
+    if (finish.inert !== (time < 13.6)) finish.inert = time < 13.6;
     const era = time < 6.98 ? 0 : time < 7.84 ? 1 : 2;
     if (era !== currentEra) {
       currentEra = era;
@@ -214,11 +216,46 @@
     tl.to(".archive-head nav", { color: "#fff0d6", duration: .09 }, 6.90)
       .to(story, { color: "#fff0d6", duration: .09 }, 7.02)
       .set(room, { visibility: "visible" }, 8.6)
-      .fromTo(room, { clipPath: tear(123) }, { clipPath: tear(-4), duration: .93 }, 8.6)
+      .fromTo(room, { clipPath: "ellipse(85% 0% at 50% 100%)" },
+        { clipPath: "ellipse(85% 130% at 50% 100%)", duration: .93 }, 8.6)
       .to("#year-1958 figure", { rotation: 19, scale: 1.42, xPercent: -32, duration: .7 }, 8.56)
-      .fromTo(".break-photo img", { scale: 1.65 }, { scale: 1, duration: 1.4 }, 8.6)
-      .from(".break-copy > *", { autoAlpha: 0, yPercent: 95, stagger: .07, duration: .51 }, 9.05)
+      .from(".break-invite", { yPercent: 75, rotation: -7, scale: .72, duration: .68 }, 8.9)
       .set(story, { visibility: "hidden" }, 9.55);
+
+    // Each stop is an absolutely positioned point on one oversize sheet.
+    // Track its center using percentages of the sticky viewport, even on resize.
+    const sheet = room.querySelector(".break-map");
+    const moments = [...room.querySelectorAll(".break-stop")];
+    const route = [...moments, finish];
+    const arrivals = [10.53, 11.72, 12.91, 13.94];
+    route.forEach((stop, i) => {
+      const at = arrivals[i];
+      const duration = i === 0 || i === 3 ? .77 : 1.06;
+      tl.to(sheet, {
+        xPercent: () => 50 - 100 * stop.offsetLeft / room.clientWidth,
+        yPercent: () => 50 - 100 * stop.offsetTop / room.clientHeight,
+        duration, ease: "power1.inOut",
+      }, at - duration);
+      if (i === 3) return;
+      const seal = stop.querySelector(".pack-seal");
+      const trail = stop.querySelector("path");
+      tl.fromTo(seal, { rotation: -145, scale: .48 }, {
+        rotation: 22, scale: 1, duration: .91, ease: "power2.out",
+      }, at - .64)
+        .to(seal, { rotation: 156, duration: .6, ease: "power1.in" }, at + .27)
+        .fromTo(stop.querySelector(".taped"), { rotation: i === 1 ? 24 : -24, scale: .7 },
+          { rotation: i === 1 ? -9 : 7, scale: 1, duration: .58, ease: "back.out(1.4)" }, at - .5)
+        .fromTo(stop.querySelector(".taped img"), { scale: 1.33 }, { scale: 1, duration: .98 }, at - .52)
+        .fromTo(stop.querySelectorAll("h3 i"), { rotation: k => k % 2 ? -11 : 9, yPercent: k => k % 2 ? 14 : -10 },
+          { rotation: 0, yPercent: 0, duration: .38, stagger: .042 }, at - .56);
+      if (trail) {
+        tl.fromTo(trail, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .52 }, at + .09)
+          .fromTo(stop.querySelector(".crossing"), { rotation: -160, yPercent: 46, scale: .45 },
+            { rotation: 144, yPercent: -34, scale: 1.2, duration: .95, ease: "power1.out" }, at + .18);
+      }
+    });
+    tl.from(".break-finish > *", { rotation: i => i ? 12 : -12, scale: .83, stagger: .06, duration: .63 }, 13.31)
+      .to(".break-finish img", { scale: 1.08, duration: .38 }, 13.62);
     gsap.from(".footer-main > *", { yPercent: 65, stagger: .15, scrollTrigger: {
       trigger: ".site-footer", start: "top bottom", end: "bottom bottom", scrub: true,
     } });
@@ -231,7 +268,7 @@
     context?.revert();
     smooth?.destroy();
     smooth = film = null;
-    [stage, ...scenes].forEach(section => { section.inert = false; });
+    [stage, finish, ...scenes].forEach(section => { section.inert = false; });
     const enabled = motion.matches && window.gsap && window.ScrollTrigger;
     root.classList.toggle("film-on", Boolean(enabled));
     gallery.tabIndex = enabled ? -1 : 0;
