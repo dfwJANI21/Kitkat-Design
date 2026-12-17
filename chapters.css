@@ -306,7 +306,7 @@
 .race-copy p::before { content: ""; width: 3em; height: 1.5em; background: repeating-conic-gradient(currentColor 0 25%,transparent 25% 50%) 0 0 / 1em 1em; }
 .skip-race { display: none; }
 .film-on .race video { position: absolute; inset: 0; height: 100%; }
-.film-on .race-copy { position: absolute; bottom: 0; width: 100%; padding: 15vh 6vw 6vh; background: linear-gradient(transparent,#58000bd9); }
+.film-on .race-copy { opacity: 0; position: absolute; bottom: 0; width: 100%; padding: 15vh 6vw 6vh; background: linear-gradient(transparent,#58000bd9); }
 .film-on .skip-race { display: block; position: absolute; right: 4%; bottom: 5%; padding: 1rem; color: white; text-shadow: 0 2px 6px #48000c; }
 @media (max-aspect-ratio: 5/4) {
   .film-on .race { background: #8c0013; }

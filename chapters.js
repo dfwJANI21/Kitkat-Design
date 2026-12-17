@@ -90,7 +90,9 @@
     go(active + (event.key === "ArrowLeft" ? -1 : 1));
   });
   gallery.addEventListener("scroll", () => {
-    if (!film) select(Math.round((cards.length - 1) * Math.min(1, Math.max(0, gallery.scrollLeft / Math.max(1, gallery.scrollWidth - gallery.clientWidth)))));
+    if (film) return;
+    const ratio = gallery.scrollLeft / Math.max(1, gallery.scrollWidth - gallery.clientWidth);
+    select(Math.round((cards.length - 1) * Math.min(1, Math.max(0, ratio))));
   });
   cards.forEach((card, i) => {
     card.addEventListener("click", event => {
@@ -118,6 +120,7 @@
     if (time > 1.1 && !buffering) bufferFilm();
     target = time <= 5.72 ? Math.max(0, (time - 3.36) * 15 / (5.72 - 3.36))
       : Math.min(20, 15 + (time - 5.72) * 5 / .74);
+    race.style.setProperty("--lap", target / 20);
     seek();
     progress.style.setProperty("--reading-progress", this.progress());
   }
@@ -160,6 +163,7 @@
       .to(race, { opacity: 1, duration: .12 }, 3.36)
       .to(".range-track", { scale: 1.45, duration: .5 }, 3.36)
       .set(range, { visibility: "hidden" }, 3.88)
+      .to(".race-copy", { opacity: 1, duration: .12 }, 3.78)
       .fromTo(".race-copy > *", { xPercent: -22, opacity: 0 },
         { xPercent: 0, opacity: 1, stagger: .035, duration: .21 }, 3.73)
       .to(".race-copy", { autoAlpha: 0, yPercent: 12, duration: .13 }, 4.13)
