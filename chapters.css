@@ -168,7 +168,7 @@
   .story-visual { position: static; }
 }
 /* One sticky viewport. The page supplies the scroll distance. */
-.film-on #main { height: 1500svh; }
+.film-on #main { height: 1900svh; }
 .film-on .film { position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; }
 .film-on .stage { height: 100%; min-height: 0; }
 .film-on .chapter-flow { position: absolute; inset: 0; pointer-events: none; }
@@ -252,17 +252,55 @@
   box-shadow: inset 0 0 0 1px #44000012, 0 1.4rem 1.7rem -1.3rem #64250855;
   isolation: isolate;
 }
-.range-card::before, .range-card::after {
+/* Keep each wrapper over a quiet center, with more texture at the edges. */
+.range-card::before {
   content: "";
   position: absolute;
-  inset: 20% 5%;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  transform: rotate(-26deg) scaleY(.72);
-  opacity: .26;
+  inset: 0;
+  border-radius: inherit;
   z-index: -1;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse, transparent 14%, #000 92%);
+  opacity: .13;
+  background: var(--texture);
 }
-.range-card::after { transform: rotate(-26deg) scale(.91,.61); }
+/* Wafer lattice, peanut flecks, dark chocolate ridges and cookie chips. */
+.range-card:nth-child(1) {
+  --texture: repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 12px),
+             repeating-linear-gradient(-45deg, #fff 0 1px, transparent 1px 12px);
+}
+.range-card:nth-child(2) {
+  --texture: radial-gradient(ellipse 3px 5px at 23% 20%, #6b2500 90%, transparent) 0 0 / 37px 43px,
+             radial-gradient(ellipse 5px 3px at 72% 65%, #fff 90%, transparent) 0 0 / 39px 51px;
+}
+.range-card:nth-child(3) {
+  --texture: repeating-linear-gradient(115deg, #40131388, transparent 2px 8px);
+}
+.range-card:nth-child(4) {
+  --texture: radial-gradient(4px at 20% 28%, #32180e 85%, transparent) 0 0 / 41px 35px,
+              radial-gradient(2px at 70% 63%, #32180e 80%, transparent) 0 0 / 23px 33px;
+}
+/* Chunky blocks, hazelnut herringbone, caramel bands and mocha pinstripes. */
+.range-card:nth-child(5) {
+  --texture: linear-gradient(#fff 1px, transparent 1px) 0 0 / 36px 23px,
+             linear-gradient(90deg,#fff 1px, transparent 1px) 0 0 / 36px 23px;
+}
+.range-card:nth-child(6) {
+  --texture: linear-gradient(35deg, transparent 45%, #325219 46% 54%, transparent 55%) 0 0 / 24px 18px,
+             linear-gradient(-35deg, transparent 45%, #325219 46% 54%, transparent 55%) 12px 0 / 24px 18px;
+}
+.range-card:nth-child(7) {
+  --texture: repeating-linear-gradient(145deg, #fff6cb 0 9px, transparent 9px 15px, #fff6cb 15px 17px, transparent 17px 42px);
+}
+.range-card:nth-child(8) {
+  --texture: repeating-linear-gradient(90deg, #ffdc9a 0 1px, transparent 1px 4px, #ffdc9a 4px 5px, transparent 5px 16px);
+}
+.range-card:nth-child(9) {
+  --texture: repeating-conic-gradient(#fff 0 25%, transparent 25% 50%) 0 0 / 44px 44px;
+}
+.range-card:last-child {
+  --texture: repeating-linear-gradient(-12deg, #fff 0 2px, transparent 2px 34px);
+}
 .range-card span, .race-copy p, .skip-race {
   font: bold clamp(.65rem, 1vw, .94rem)/1.2 Arial,sans-serif;
   letter-spacing: .14em;
@@ -274,12 +312,14 @@
   left: 50%;
   width: 91%;
   height: auto;
-  transform: translate(-50%,-50%) rotate(-21deg);
+  /* Motion writes transform for hover scale. Keep positioning independent. */
+  translate: -50% -50%;
+  rotate: -21deg;
   filter: drop-shadow(0 1.1rem .6rem #35020054);
 }
 .range-card:nth-child(3) img { clip-path: inset(23% 0); filter: none; }
 .range-card:last-child { background: linear-gradient(#8f001c88,#af000588), url(assets/grid.jpg) center/cover; }
-.range-card:last-child img { width: 78%; transform: translate(-50%,-50%) rotate(13deg); }
+.range-card:last-child img { width: 78%; rotate: 13deg; }
 .range-card strong { font: 800 calc(var(--w) * .15)/.94 var(--display); letter-spacing: -.028em; }
 .range-card:is(:nth-child(2),:nth-child(4),:nth-child(7)) strong { font-size: calc(var(--w) * .131); }
 .range-controls:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 1.3rem; }
