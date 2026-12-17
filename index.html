@@ -21,6 +21,7 @@
   <script src="vendor/lenis.min.js" defer></script>
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
+  <script src="vendor/motion.js" defer></script>
   <script src="chapters.js" defer></script>
 </head>
 <body>
@@ -60,7 +61,7 @@
         </button>
         <nav class="main-nav" id="main-nav" aria-label="Main navigation">
           <a href="#products">Products</a>
-          <a href="#inside">Inside the Bar</a>
+          <a href="#f1">KitKat × F1</a>
           <a href="#story">Our Story</a>
           <a href="#break-room">The Break Room</a>
         </nav>
@@ -103,60 +104,80 @@
   </div>
   <div class="chapter-flow">
     <section class="range-chapter" id="products" aria-labelledby="range-title">
-      <div class="range-sticky">
-        <div class="chapter-wrap range-intro">
-          <div>
-            <p class="chapter-label">The KitKat range</p>
-            <h2 class="chapter-title" id="range-title"><span>Find your</span> <span>break.</span></h2>
-          </div>
-          <div class="range-controls" role="group" aria-label="Choose a KitKat" hidden>
-            <button type="button" aria-controls="range-gallery" data-range-index="0">Original</button>
-            <button type="button" aria-controls="range-gallery" data-range-index="1">Chunky</button>
-            <button type="button" aria-controls="range-gallery" data-range-index="2">Dark</button>
-          </div>
-        </div>
-        <div class="range-gallery" id="range-gallery" role="region" aria-label="KitKat products" tabindex="0" data-lenis-prevent-horizontal>
-          <div class="range-track">
-            <article class="range-card range-original">
-              <img src="assets/range-original.webp" alt="Four milk chocolate wafer fingers with one broken piece" width="720" height="720" loading="lazy">
-              <div class="range-card-copy"><h3>Original</h3><p>Four crisp wafer fingers in smooth milk chocolate.</p></div>
-            </article>
-            <article class="range-card range-chunky">
-              <img src="assets/range-chunky.webp" alt="A thick chocolate wafer bar snapped open" width="720" height="720" loading="lazy">
-              <div class="range-card-copy"><h3>Chunky</h3><p>A thicker bar with a big, crisp wafer bite.</p></div>
-            </article>
-            <article class="range-card range-dark">
-              <img src="assets/range-dark.webp" alt="Broken dark chocolate wafer fingers" width="720" height="720" loading="lazy">
-              <div class="range-card-copy"><h3>Dark</h3><p>The classic crispy wafer with a dark chocolate finish.</p></div>
-            </article>
-          </div>
-        </div>
-        <div class="chapter-wrap range-tail">
-          <div class="range-progress" aria-hidden="true"><span></span></div>
-          <a class="chapter-link" href="https://www.kitkat.co.uk/products">Explore the full range <span aria-hidden="true">↗</span></a>
+      <div class="range-intro">
+        <h2 class="chapter-title" id="range-title"><span>Pick your</span> <span>break.</span></h2>
+      </div>
+      <div class="range-gallery" id="range-gallery" role="region" aria-label="KitKat products" tabindex="0" data-lenis-prevent-horizontal>
+        <div class="range-track">
+          <a class="range-card" style="--pack:#ba001c;--ink:#ffefcd" href="https://www.kitkat.co.uk/products/kitkat-4-finger-milk">
+            <span>Four fingers</span>
+            <img src="assets/pack-0.webp" alt="" width="900" height="900">
+            <strong>Original</strong>
+          </a>
+          <a class="range-card" style="--pack:#ffbf42;--ink:#55190e" href="https://www.kitkat.co.uk/products/kitkat-chunky-peanut-butter-chocolate">
+            <span>Chunky</span>
+            <img src="assets/pack-1.webp" alt="" width="900" height="900">
+            <strong>Peanut Butter</strong>
+          </a>
+          <a class="range-card" style="--pack:#fff;--ink:#35120e" href="https://www.kitkat.co.uk/products/kitkat-4-finger-dark-chocolate">
+            <span>Four fingers</span>
+            <img src="assets/pack-2.webp" alt="" width="900" height="900">
+            <strong>Dark</strong>
+          </a>
+          <a class="range-card" style="--pack:#98d7dd;--ink:#412016" href="https://www.kitkat.co.uk/products/kitkat-4-finger-cookie-dough-flavour">
+            <span>Four fingers</span>
+            <img src="assets/pack-3.webp" alt="" width="900" height="900">
+            <strong>Cookie Dough</strong>
+          </a>
+          <a class="range-card" style="--pack:#274496;--ink:#fff3de" href="https://www.kitkat.co.uk/products/kitkat-chunky-milk-bar">
+            <span>Milk chocolate</span>
+            <img src="assets/pack-4.webp" alt="" width="900" height="900">
+            <strong>Chunky</strong>
+          </a>
+          <a class="range-card" style="--pack:#a9ce77;--ink:#412016" href="https://www.kitkat.co.uk/products/kitkat-4-finger-hazelnut">
+            <span>Four fingers</span>
+            <img src="assets/pack-5.webp" alt="" width="900" height="900">
+            <strong>Hazelnut</strong>
+          </a>
+          <a class="range-card" style="--pack:#fca36e;--ink:#501811" href="https://www.kitkat.co.uk/products/kitkat-chunky-salted-caramel-duo">
+            <span>Chunky duo</span>
+            <img src="assets/pack-6.webp" alt="" width="900" height="900">
+            <strong>Salted Caramel</strong>
+          </a>
+          <a class="range-card" style="--pack:#643726;--ink:#ffe3ae" href="https://www.kitkat.co.uk/products/kitkat-2-finger-nescafe-mocha-flavour">
+            <span>Nescafé · Two fingers</span>
+            <img src="assets/pack-7.webp" alt="" width="900" height="900">
+            <strong>Mocha</strong>
+          </a>
+          <a class="range-card" style="--pack:#242326;--ink:#fff0cf" href="https://www.kitkat.co.uk/products/kitkat-f1-chunky-caramel-chocolate-bar">
+            <span>Chunky</span>
+            <img src="assets/pack-8.webp" alt="" width="900" height="900">
+            <strong>F1 Caramel</strong>
+          </a>
+          <a class="range-card" style="--pack:#b20619;--ink:#fff0cf" href="https://www.kitkat.co.uk/products/kitkat-f1-icon-car">
+            <span>Formula 1 · 29 g</span>
+            <img src="assets/pack-9.webp" alt="" width="900" height="900">
+            <strong>Icon Car</strong>
+          </a>
         </div>
       </div>
+      <div class="range-controls" hidden>
+        <button type="button" aria-label="Previous product" aria-controls="range-gallery">←</button>
+        <output aria-live="polite">01 / 10</output>
+        <button type="button" aria-label="Next product" aria-controls="range-gallery">→</button>
+      </div>
+      <div class="range-tail"><a href="https://www.kitkat.co.uk/products" class="chapter-link">Full range ↗</a></div>
     </section>
 
-    <section class="craft-chapter" id="inside" aria-labelledby="craft-title">
-      <div class="chapter-wrap craft-heading">
-        <p class="chapter-label">Inside the bar</p>
-        <h2 class="chapter-title" id="craft-title"><span>Made to</span> <em>snap.</em></h2>
+    <section class="race" id="f1" aria-labelledby="race-title">
+      <video muted playsinline controls preload="none" poster="assets/grid.jpg" src="assets/pit-stop.mp4"
+        aria-label="A Formula 1 driver gets a radio call to take a break, pits and accelerates away."></video>
+      <div class="race-copy">
+        <p>KitKat × Formula 1®</p>
+        <h2 id="race-title">Pit <i>break.</i></h2>
+        <a href="https://www.kitkat.com/formula1" class="chapter-link">Official Chocolate Bar of Formula 1® ↗</a>
       </div>
-      <div class="chapter-wrap">
-        <div class="craft-visual">
-          <figure class="craft-wafer">
-            <img src="assets/wafer-macro.webp" alt="Close-up of crisp wafer layers inside a chocolate bar" width="764" height="506" loading="lazy">
-          </figure>
-          <figure class="craft-chocolate">
-            <img src="assets/chocolate-pour.webp" alt="Glossy milk chocolate flowing over layers of wafer" width="764" height="506" loading="lazy">
-          </figure>
-        </div>
-        <div class="craft-notes">
-          <p><strong>The wafer</strong> Thin, crisp layers give each finger its crunch.</p>
-          <p><strong>The chocolate</strong> A smooth coating gives way as the wafer snaps.</p>
-        </div>
-      </div>
+      <a href="#story" class="skip-race">Our story ↓</a>
     </section>
 
     <section class="story-chapter" id="story" aria-labelledby="story-title">
@@ -201,7 +222,7 @@
         </a>
         <nav aria-label="Explore KitKat">
           <a href="#products">Products</a>
-          <a href="#inside">Inside the Bar</a>
+          <a href="#f1">KitKat × F1</a>
           <a href="#story">Our Story</a>
           <a href="#break-room">The Break Room</a>
         </nav>

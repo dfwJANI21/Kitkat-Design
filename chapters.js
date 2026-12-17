@@ -2,16 +2,58 @@
   const root = document.documentElement;
   const stage = document.querySelector(".stage");
   const scenes = [...document.querySelectorAll(".chapter-flow > section")];
-  const [range, craft, story, room] = scenes;
+  const [range, race, story, room] = scenes;
   const cards = [...range.querySelectorAll(".range-card")];
   const gallery = range.querySelector(".range-gallery");
   const controls = range.querySelector(".range-controls");
   const buttons = [...controls.querySelectorAll("button")];
   const years = [...story.querySelectorAll(".story-years li")];
   const progress = document.querySelector(".reading-progress");
-  const stops = [1.2, 2.2, 3.2];
-  const starts = [.59, 3.88, 6, 8.97, Infinity];
-  const chapters = { main: 0, hero: 0, products: stops[0], inside: 4.5, story: 6.55, "break-room": 9.7 };
+  const stops = cards.map((_, i) => 1.12 + i * .24);
+  const count = controls.querySelector("output");
+  const video = race.querySelector("video");
+  const wall = { index: 0 };
+  const last = stops.at(-1);
+  let target = 0;
+
+  // Coalesce rapid wheel input while the previous frame is decoding.
+  function seek() {
+    if (video.controls || video.seeking || !video.readyState || !video.seekable.length) return;
+    if (video.seekable.end(0) >= target && Math.abs(video.currentTime - target) > .016) {
+      video.currentTime = target;
+    }
+  }
+  // Buffer the short film once so reverse seeking also works on hosts without byte ranges.
+  let buffering = false;
+  async function bufferFilm() {
+    buffering = true;
+    if (location.protocol.startsWith("http")) {
+      try {
+        const response = await fetch(video.src);
+        if (response.ok) video.src = URL.createObjectURL(await response.blob());
+      } catch { /* Let the media element retry the original URL. */ }
+    }
+    video.preload = "auto";
+    video.load();
+  }
+  video.addEventListener("seeked", seek);
+  video.addEventListener("loadeddata", seek);
+
+  function arrange() {
+    const radius = cards[0].offsetWidth * 2.5;
+    cards.forEach((card, i) => {
+      // Wrap only beyond the visible edges to keep the wall full at both ends.
+      const d = gsap.utils.wrap(-cards.length / 2, cards.length / 2, i - wall.index);
+      card.style.visibility = Math.abs(d) > 2.6 ? "hidden" : "";
+      const a = d * .43;
+
+      card.style.transform = "translate(-50%,-50%) translate3d(" +
+        Math.sin(a)*radius + "px,0," + (1-Math.cos(a))*radius + "px) rotateY(" + -a + "rad)";
+    });
+    select(Math.round(wall.index));
+  }
+  const starts = [.59, 3.64, 6.09, 8.97, Infinity];
+  const chapters = { main: 0, hero: 0, products: stops[0], f1: 3.99, inside: 3.99, story: 6.55, "break-room": 9.7 };
   const motion = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 610px) and (min-width: 340px)");
   let film;
   let smooth;
@@ -22,8 +64,10 @@
   function select(index) {
     if (index === active) return;
     active = index;
-    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-    range.style.setProperty("--range-fill", String((index + 1) / cards.length));
+    count.textContent = String(index + 1).padStart(2, "0") + " / " + cards.length;
+    count.setAttribute("aria-label", cards[index].textContent.trim());
+    buttons[1].ariaLabel = index === cards.length - 1 && motion.matches ? "Enter Formula 1" : "Next product";
+    cards.forEach((card, i) => { card.tabIndex = root.classList.contains("film-on") && index !== i ? -1 : 0; });
   }
 
   function jump(time, immediate = false) {
@@ -33,12 +77,35 @@
     else window.scrollTo({ top, behavior: immediate ? "instant" : "smooth" });
   }
 
-  buttons.forEach((button, index) => button.addEventListener("click", () => {
-    if (film) jump(stops[index]);
-    else gallery.scrollLeft = (gallery.scrollWidth - gallery.clientWidth) * index / 2;
-  }));
+  function go(index) {
+    if (film && index === cards.length) return jump(chapters.f1);
+    const i = (index + cards.length) % cards.length;
+    if (film) jump(stops[i]);
+    else gallery.scrollLeft = (gallery.scrollWidth - gallery.clientWidth) * i / (cards.length - 1);
+  }
+  buttons.forEach((button, i) => button.addEventListener("click", () => go(active + (i ? 1 : -1))));
+  range.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    go(active + (event.key === "ArrowLeft" ? -1 : 1));
+  });
   gallery.addEventListener("scroll", () => {
-    if (!film) select(Math.round(2 * gallery.scrollLeft / Math.max(1, gallery.scrollWidth - gallery.clientWidth)));
+    if (!film) select(Math.round((cards.length - 1) * Math.min(1, Math.max(0, gallery.scrollLeft / Math.max(1, gallery.scrollWidth - gallery.clientWidth)))));
+  });
+  cards.forEach((card, i) => {
+    card.addEventListener("click", event => {
+      if (film && i !== active) {
+        event.preventDefault();
+        go(i);
+      }
+    });
+    if (window.Motion) Motion.hover(card, () => {
+      if (!motion.matches) return;
+      const pack = card.querySelector("img");
+      const spring = { type: "spring", stiffness: 260, damping: 18 };
+      Motion.animate(pack, { scale: 1.09 }, spring);
+      return () => Motion.animate(pack, { scale: 1 }, spring);
+    });
   });
 
   function syncScenes() {
@@ -48,7 +115,10 @@
       const hidden = time <= starts[index] || time > starts[index + 1];
       if (section.inert !== hidden) section.inert = hidden;
     });
-    select(time < 1.7 ? 0 : time < 2.7 ? 1 : 2);
+    if (time > 1.1 && !buffering) bufferFilm();
+    target = time <= 5.72 ? Math.max(0, (time - 3.36) * 15 / (5.72 - 3.36))
+      : Math.min(20, 15 + (time - 5.72) * 5 / .74);
+    seek();
     progress.style.setProperty("--reading-progress", this.progress());
   }
 
@@ -71,44 +141,33 @@
       .fromTo(range, { clipPath: "circle(0% at " + origin + ")" },
         { clipPath: "circle(125% at " + origin + ")", duration: .96 }, .1)
       .from(".range-intro h2 span", { xPercent: i => i ? 90 : -90, stagger: .07, duration: .7 }, .17)
-      .from(".range-controls, .range-tail, .range-intro .chapter-label", { opacity: 0, y: 24, duration: .35 }, .74)
+      .from(".range-controls, .range-tail", { opacity: 0, y: 24, duration: .35 }, .74)
       .set(stage, { visibility: "hidden" }, 1.09);
 
-    cards.forEach((card, i) => {
-      const at = stops[i];
-      const side = i % 2 ? -1 : 1;
-      tl.fromTo(card, { rotationY: -82 * side, rotationZ: 22 * side, z: -380, xPercent: 105 },
-        { rotationY: 0, rotationZ: -5 * side, z: 0, xPercent: 0, duration: .73, ease: "power1.inOut" }, at - .77)
-        .fromTo(card, { opacity: 0 }, { opacity: 1, duration: .18 }, at - .77);
-      if (i < 2) {
-        tl.to(card, { rotationY: 80 * side, rotationZ: -16 * side, xPercent: -105, z: -380, duration: .72, ease: "power1.inOut" }, at + .14)
-          .to(card, { opacity: 0, duration: .18 }, at + .68);
-      }
-    });
-    tl.to(range, { backgroundColor: "#f9aa53", color: "#5a1708", duration: .65 }, 1.36)
-      .to(range, { backgroundColor: "#40142c", color: "#ffdda5", duration: .65 }, 2.36)
-      .to(".range-intro h2 span", { xPercent: i => i ? -8 : 8, ease: "none", duration: 2.35 }, 1.15)
-      .to(".range-dark .range-card-copy, .range-tail, .range-controls", { opacity: 0, duration: .35 }, 3.39)
-      .to(".range-dark", { rotationZ: 0, scale: 3.9, duration: .92 }, 3.32)
-      .set(craft, { visibility: "visible" }, 3.52)
-      .set(".craft-heading", { opacity: 0 }, 3.52)
-      .to(".craft-heading", { opacity: 1, duration: .18 }, 4.13)
-      .fromTo(craft, { clipPath: "inset(48% 49% round 10vw)" },
-        { clipPath: "inset(0% 0% round 0vw)", duration: .84 }, 3.52)
-      .set(range, { visibility: "hidden" }, 4.38)
-      .fromTo(".craft-wafer img", { scale: 1.58 }, { scale: 1, duration: 1.37, ease: "none" }, 3.65)
-      .fromTo(".craft-heading h2 > *", { xPercent: -65, skewX: -17, opacity: 0 },
-        { xPercent: 0, skewX: 0, opacity: 1, stagger: .085, duration: .42 }, 4.05)
-      .from(".craft-notes p:first-child", { autoAlpha: 0, y: 36, duration: .38 }, 4.07)
-      .fromTo(".craft-chocolate", { clipPath: "polygon(0 0,100% 0,100% 0,70% 0,44% 0,22% 0,0 0)" },
-        { clipPath: "polygon(0 0,100% 0,100% 122%,70% 153%,44% 100%,22% 142%,0 113%)", duration: .92 }, 4.67)
-      .to(".craft-notes p:first-child", { autoAlpha: 0, y: -32, duration: .26 }, 4.77)
-      .from(".craft-notes p:last-child", { autoAlpha: 0, y: 32, duration: .26 }, 5.04)
-      .to(".craft-chocolate img", { scale: 1.34, transformOrigin: "64% 34%", duration: 1.36 }, 4.85)
-      .to(".craft-heading h2 em", { xPercent: 8, duration: .85 }, 4.71)
-      .set(story, { visibility: "visible" }, 5.65)
-      .fromTo(story, { clipPath: "inset(0 50%)" }, { clipPath: "inset(0 0%)", duration: .8 }, 5.65)
-      .set(craft, { visibility: "hidden" }, 6.46)
+    wall.index = 0;
+    arrange();
+    const aperture = () => {
+      const x = (range.clientWidth - cards[0].offsetWidth) / 2;
+      const y = range.clientHeight * .51 - cards[0].offsetHeight / 2;
+      return "inset(" + y + "px " + x + "px " + (y - range.clientHeight * .02) +
+        "px " + x + "px round " + cards[0].offsetWidth * .075 + "px)";
+    };
+    tl.from(".range-track", { yPercent: 46, rotation: -7, duration: .74 }, .32)
+      .to(wall, { index: cards.length - 1, ease: "none", duration: last - stops[0], onUpdate: arrange }, stops[0])
+      .set(race, { visibility: "visible" }, 3.36)
+      .fromTo(race, { clipPath: aperture, opacity: 0 },
+        { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: .51 }, 3.36)
+      .to(race, { opacity: 1, duration: .12 }, 3.36)
+      .to(".range-track", { scale: 1.45, duration: .5 }, 3.36)
+      .set(range, { visibility: "hidden" }, 3.88)
+      .fromTo(".race-copy > *", { xPercent: -22, opacity: 0 },
+        { xPercent: 0, opacity: 1, stagger: .035, duration: .21 }, 3.73)
+      .to(".race-copy", { autoAlpha: 0, yPercent: 12, duration: .13 }, 4.13)
+      .from(".skip-race", { autoAlpha: 0, duration: .2 }, 3.86)
+      .set(story, { visibility: "visible" }, 5.72)
+      .to(race, { yPercent: -100, ease: "power2.in", duration: .74 }, 5.72)
+      .fromTo(story, { yPercent: 100 }, { yPercent: 0, ease: "power2.in", duration: .74 }, 5.72)
+      .set(race, { visibility: "hidden" }, 6.46)
       .from(".story-visual", { yPercent: 70, rotation: -12, duration: .67 }, 5.77)
       .from(".story-copy", { xPercent: 40, autoAlpha: 0, duration: .47 }, 5.97)
       .fromTo(".story-visual img", { scale: 1.07, xPercent: 0 },
@@ -145,6 +204,10 @@
     root.classList.toggle("film-on", Boolean(enabled));
     gallery.tabIndex = enabled ? -1 : 0;
     gallery.scrollLeft = 0;
+    video.controls = !enabled;
+    video.pause();
+    cards.forEach(card => { card.style.transform = card.style.visibility = ""; });
+    active = -1;
     select(0);
     if (!enabled) {
       progress.style.removeProperty("--reading-progress");
@@ -175,6 +238,7 @@
     const time = chapters[location.hash.slice(1)];
     if (film && time !== undefined) jump(time);
   });
+  window.addEventListener("resize", () => { if (film) arrange(); });
   motion.addEventListener("change", setup);
   matchMedia("(max-width: 899px)").addEventListener("change", setup);
   setup();
