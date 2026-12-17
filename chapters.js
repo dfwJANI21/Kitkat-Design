@@ -115,6 +115,64 @@
     });
   });
 
+  // Keep the GSAP entrance on the letter and hover on its inner glyph.
+  // Measure the stationary word so moving a glyph never changes its hit area.
+  const words = [...room.querySelectorAll(".break-stop h3 > span:not(.taped)")].map(word => {
+    const letters = [...word.children].map(letter => {
+      const glyph = document.createElement("span");
+      glyph.textContent = letter.textContent;
+      letter.replaceChildren(glyph);
+      return { letter, glyph };
+    });
+    return { word, letters };
+  });
+  let pointer = null;
+  let hoverFrame = 0;
+
+  function updateLetters() {
+    hoverFrame = 0;
+    const changes = [];
+    for (const { word, letters } of words) {
+      const box = pointer && !room.inert && motion.matches ? word.getBoundingClientRect() : null;
+      const near = box && box.height && pointer.y > box.top - box.height * .12 &&
+        pointer.y < box.bottom && pointer.x > box.left - box.height * .55 &&
+        pointer.x < box.right + box.height * .55;
+      for (const { letter, glyph } of letters) {
+        if (!near) {
+          if (glyph.style.transform) changes.push([glyph, ""]);
+          continue;
+        }
+        const dx = (box.left + letter.offsetLeft + letter.offsetWidth / 2 - pointer.x) / box.height;
+        const dy = (box.top + box.height * .46 - pointer.y) / box.height;
+        const weight = Math.max(0, 1 - Math.hypot(dx, dy * .75) / .96);
+        const lift = weight * weight * (3 - 2 * weight);
+        const lean = dx * lift;
+        const transform = lift ? "translate(" + lean * 30 + "%," + -lift * 15 +
+          "%) rotate(" + lean * 24 + "deg) scale(" + (1 + lift * .085) + ")" : "";
+        changes.push([glyph, transform]);
+      }
+    }
+    for (const [glyph, transform] of changes) glyph.style.transform = transform;
+    if (room.inert || !motion.matches) pointer = null;
+  }
+
+  function queueLetters() {
+    if (!hoverFrame && pointer) hoverFrame = requestAnimationFrame(updateLetters);
+  }
+  function resetLetters() {
+    if (!pointer) return;
+    queueLetters();
+    pointer = null;
+  }
+  room.addEventListener("pointermove", event => {
+    if (event.pointerType === "touch" || !motion.matches) return;
+    pointer = { x: event.clientX, y: event.clientY };
+    queueLetters();
+  });
+  room.addEventListener("pointerleave", resetLetters);
+  room.addEventListener("pointercancel", resetLetters);
+  window.addEventListener("blur", resetLetters);
+
   function syncScenes() {
     const time = this.time();
     if (stage.inert !== (time > starts[0])) stage.inert = time > starts[0];
@@ -123,6 +181,7 @@
       if (section.inert !== hidden) section.inert = hidden;
     });
     if (finish.inert !== (time < 13.6)) finish.inert = time < 13.6;
+    queueLetters();
     const era = time < 6.98 ? 0 : time < 7.84 ? 1 : 2;
     if (era !== currentEra) {
       currentEra = era;
@@ -264,6 +323,7 @@
   }
 
   function setup() {
+    resetLetters();
     const current = film?.time();
     context?.revert();
     smooth?.destroy();
