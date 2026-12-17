@@ -474,6 +474,11 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 }
 .break-stop h3 i { display: inline-block; font-style: normal; }
 .taped img { border-radius: inherit; }
+.taped img[src$="room-unwrap.webp"] { object-position: 81% 50%; }
+.taped img[src$="room-latte.webp"] { object-position: 38% 50%; }
+.taped img[src$="room-fingers.webp"] { object-position: 51% 50%; }
+.break-finish img { object-position: 43% 50%; }
+.pack-seal img[src$="room-sharing.webp"] { rotate: 77deg; width: 82%; }
 .taped::after, .break-finish::after {
   content: "";
   position: absolute;
