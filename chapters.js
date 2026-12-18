@@ -333,7 +333,6 @@
     }, { y: 0, rotation: 0, duration: .94, ease: "power1.out" }, 0)
       .to(roll, { seconds: 2.16, duration: .68, ease: "none",
         onUpdate: () => scrubCan(roll.seconds) }, .26)
-      .fromTo(".can-shell", { "--label-opacity": 0 }, { "--label-opacity": 1, duration: .16 }, .84)
       .from(".footer-can nav", { opacity: 0, y: 14, duration: .2 }, .8)
       .from(".footer-logo, .footer-resources", { opacity: 0, y: 20, duration: .4 }, .4);
     syncScenes.call(tl);

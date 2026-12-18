@@ -90,21 +90,10 @@
   pointer-events: none;
 }
 .can-shell video { display: block; width: 100%; height: 100%; }
-.footer-can::before {
-  content: "";
-  position: absolute;
-  inset: 93% 1% -8%;
-  background: radial-gradient(ellipse, #140007 15%, transparent 70%);
-}
-.footer-can nav, .can-shell::after {
-  position: absolute;
-  inset: 4% 4% 4% 48%;
-  padding: 0 4%;
-  align-content: center;
-  gap: 0;
-  color: white;
-  background: linear-gradient(#840609, #d31418 22%, #7d0408 50%, #c70d14 78%, #640306);
-  mask-image: linear-gradient(90deg,transparent,black 6% 96%,transparent);
+.footer-main .footer-can nav {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
 }
 .footer-can nav a {
   display: flex;
@@ -112,11 +101,11 @@
   text-decoration: none;
   width: 100%;
   justify-content: space-between;
-  font: 400 clamp(1rem, 1.72vw, 1.9rem)/1.1 Anton, sans-serif;
+  font: 400 clamp(1rem, 1.25vw, 1.35rem)/1.1 Anton, sans-serif;
   text-transform: uppercase;
   padding: .36em 0;
 }
-.footer-can nav a + a { border-top: 1px solid #ffdfb683; }
+.footer-can nav a { min-height: 44px; border-top: 1px solid #ffdfb683; }
 .footer-can nav a::after { content: "↗"; font: 1em Arial, sans-serif; }
 .footer-can nav a:focus-visible { outline: 2px solid white; }
 .footer-can:focus-within nav { opacity: 1 !important; }
@@ -130,26 +119,8 @@ html:not(.film-on) .can-shell video { visibility: hidden; }
 @media (max-width: 850px) {
   .footer-main { grid-template-columns: 1fr 1fr; gap: 1.4rem; }
   .footer-can { grid-column: 1 / -1; grid-row: 1; }
-  .footer-can::before { display: none; }
-  .can-shell::after {
-    content: "Have a break.\A Have a KitKat.";
-    white-space: pre;
-    display: grid;
-    align-content: center;
-    color: #fff2ce;
-    font: 400 min(5.3vw, 2.75rem)/1.12 Anton, sans-serif;
-    text-transform: uppercase;
-    opacity: var(--label-opacity, 1);
-  }
-  .footer-can nav {
-    position: static;
-    grid-template-columns: 1fr 1fr;
-    background: none;
-    mask-image: none;
-    padding: 1.5rem 0 0;
-    column-gap: 1.3rem;
-  }
-  .footer-can nav a { min-height: 44px; border-top: 1px solid #ffdfb683; }
+  .footer-main .footer-can nav { grid-template-columns: 1fr 1fr; gap: 0 1.3rem; }
+
   .footer-main { gap: 1rem; padding-block: 1.5rem; }
 }
 
