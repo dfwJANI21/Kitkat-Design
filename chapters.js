@@ -3,6 +3,7 @@
   const stage = document.querySelector(".stage");
   const scenes = [...document.querySelectorAll(".chapter-flow > section")];
   const [range, race, story, room] = scenes;
+  const canLinks = document.querySelector(".can-links");
   const finish = room.querySelector(".break-finish");
   const cards = [...range.querySelectorAll(".range-card")];
   const gallery = range.querySelector(".range-gallery");
@@ -322,7 +323,9 @@
     tl.from(".break-finish > *", { rotation: i => i ? 12 : -12, scale: .83, stagger: .06, duration: .63 }, 13.31)
       .to(".break-finish img", { scale: 1.08, duration: .38 }, 13.62);
     const roll = { seconds: 0 };
+    canLinks.inert = true;
     const footer = gsap.timeline({
+      onUpdate() { canLinks.inert = this.time() < .94; },
       scrollTrigger: {
         trigger: ".site-footer", start: "top bottom", end: "bottom bottom",
         scrub: .62, invalidateOnRefresh: true,
@@ -345,7 +348,7 @@
     context?.revert();
     smooth?.destroy();
     smooth = film = null;
-    [stage, finish, ...scenes].forEach(section => { section.inert = false; });
+    [stage, finish, canLinks, ...scenes].forEach(section => { section.inert = false; });
     const enabled = motion.matches && window.gsap && window.ScrollTrigger;
     root.classList.toggle("film-on", Boolean(enabled));
     gallery.tabIndex = enabled ? -1 : 0;

@@ -24,7 +24,7 @@ Open [localhost:8000](http://127.0.0.1:8000/). Scroll down to advance the scenes
 | KitKat × F1 | Scroll through the film. At 15 seconds, the car pulls away and the archive rises into view. |
 | Our Story | Select 1935, 1942, or 1958 to jump to a particular wrapper or print ad. |
 | The Break Room | Move the pointer across **Snap it**, **Drink it**, and **Share it** to lift individual letters. |
-| Footer | Scroll to the bottom to roll the can into place. The original printed label stays visible, with clickable links below the can. |
+| Footer | Scroll to the bottom to roll the can into place. Click the printed menu on the can once it stops rolling. Larger section links are also available below it. |
 
 Enable reduced motion in your operating system to read the sections in a vertical layout with manual video controls.
 
