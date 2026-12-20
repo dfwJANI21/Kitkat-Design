@@ -62,7 +62,7 @@ async function revealHero() {
 
   stage.classList.add("is-loading");
   intro.hidden = false;
-  const artwork = [...document.querySelectorAll(".headline-art, .travel-pack, .hero-static-pack")];
+  const artwork = [...document.querySelectorAll(".headline-art, .travel-pack, .hero-static-pack, .hero-ingredient")];
   const decoded = Promise.allSettled(artwork.map((image) => image.decode?.()));
   await Promise.all([
     wait(revealTiming.minimumLoad),

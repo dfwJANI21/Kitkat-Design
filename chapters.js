@@ -220,9 +220,12 @@
     const heroTear = "polygon(51% 0,100% 0,100% 100%,49% 100%,51% 86%,49% 74%,51% 61%,49% 49%,51% 37%,49% 24%,51% 12%)";
     const open = "polygon(-4% 0,100% 0,100% 100%,-4% 100%,-4% 86%,-4% 74%,-4% 61%,-4% 49%,-4% 37%,-4% 24%,-4% 12%)";
     const fold = "polygon(100% 0,100% 0,100% 100%,100% 100%,100% 86%,100% 74%,100% 61%,100% 49%,100% 37%,100% 24%,100% 12%)";
-    tl.fromTo(pack, { top: "43%", width: () => Math.min(innerWidth * .76, innerHeight * .75, 660), rotation: -8 },
+    tl.fromTo(pack, { top: "44%", width: () => Math.min(innerWidth * .86, innerHeight * .86, 760), rotation: -12 },
       { top: "51%", width: packSize, rotation: -21, duration: .99 }, .04)
-      .to(".hero-copy", { yPercent: -30, opacity: 0, duration: .46 }, .05)
+      .to(".hero-wafer", { xPercent: -31, yPercent: -15, rotation: -7, duration: .67 }, .08)
+      .to(".hero-chocolate", { xPercent: 37, yPercent: -9, rotation: 9, duration: .67 }, .08)
+      .to(".hero-fragments", { xPercent: -20, yPercent: -22, duration: .65 }, .08)
+      .to(".hero-copy", { yPercent: 65, opacity: 0, duration: .48 }, .08)
       .to(".site-header", { yPercent: -120, duration: .48 }, .28)
       .set(range, { visibility: "visible" }, .32)
       .fromTo(range, { clipPath: fold }, { clipPath: heroTear, duration: .29 }, .33)
@@ -405,4 +408,3 @@
   matchMedia("(max-width: 899px)").addEventListener("change", setup);
   setup();
 })();
-
