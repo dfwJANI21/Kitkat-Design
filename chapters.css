@@ -674,3 +674,64 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
   .film-on .break-stop:nth-child(3) .crossing { top: 10%; right: -9%; }
   .film-on .break-stop:nth-child(2) { top: 123%; }
 }
+
+/* A single pack stays above the moving scenes until it reaches the first card. */
+.travel-pack { display: none; }
+.hero-static-pack {
+  grid-row: 1;
+  justify-self: center;
+  width: min(74vw, 58svh, 620px);
+  rotate: -8deg;
+  margin-block: -9% -14%;
+}
+.hero { align-content: center; justify-items: center; }
+.hero-copy {
+  width: min(94%, 66rem);
+  max-width: none;
+  padding: 0 1rem 2rem;
+  text-align: center;
+}
+.hero-copy p { display: none; }
+.hero-actions { justify-content: center; margin-top: .6rem; }
+.hero .headline-art { width: min(78vw, 28rem, 53svh); margin-inline: auto; }
+.film-on .hero { align-content: end; }
+.film-on .hero-static-pack { display: none; }
+.film-on .travel-pack {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 43%;
+  width: min(76vw, 75svh, 660px);
+  height: auto;
+  translate: -50% -50%;
+  pointer-events: none;
+  filter: drop-shadow(0 1.1rem .6rem #35020054);
+}
+.intro { background: transparent; }
+.intro-panel {
+  inset: 0;
+  height: 100%;
+  background: radial-gradient(ellipse at 50% 50%, #691d0c, #250806 67%, #170303);
+}
+.intro-panel-top {
+  clip-path: polygon(0 0,49.8% 0,51% 10%,50% 18%,51% 30%,49.5% 41%,50.4% 50%,49% 61%,50% 72%,48% 85%,49% 100%,0 100%);
+}
+.intro-panel-bottom {
+  clip-path: polygon(49.8% 0,100% 0,100% 100%,49% 100%,48% 85%,50% 72%,49% 61%,50.4% 50%,49.5% 41%,51% 30%,50% 18%,51% 10%);
+}
+.is-snapping .intro-panel-top { transform: translateX(-103%); }
+.is-snapping .intro-panel-bottom { transform: translateX(103%); }
+.intro-center { width: min(66vw, 340px); }
+.snap { display: block; height: auto; aspect-ratio: 1; }
+.snap-piece {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("assets/range-original.webp") center / cover;
+}
+.snap-piece-left { clip-path: polygon(3% 66%,7% 54%,51% 24%,56% 25%,57% 28%,66% 27%,69% 30%,76% 29%,81% 33%,83% 37%,66% 62%,62% 66%,57% 72%,48% 78%,3% 67%); }
+.snap-piece-right { clip-path: polygon(62% 72%,66% 61%,91% 44%,95% 47%,97% 58%,96% 63%,76% 79%,69% 77%); }
+.snap-piece::before, .snap-piece::after { display: none; }

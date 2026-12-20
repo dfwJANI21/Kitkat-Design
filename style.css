@@ -209,23 +209,6 @@ a { color: inherit; }
 .button:is(:hover, :focus-visible) .button-face::before { transform: translateY(-3%) rotate(3deg); }
 .button:active .button-face { --lift: 2px; }
 
-.hero-art {
-  position: absolute;
-  inset: auto -26px auto auto;
-  align-self: center;
-  width: min(calc(57% + 26px), calc(95rem + 26px));
-}
-
-.product-depth { transform: translate3d(var(--bar-x, 0px), var(--bar-y, 0px), 0); }
-.product { width: 100%; filter: drop-shadow(0 1.1rem 1.2rem #78021155); }
-.glass-depth {
-  position: absolute;
-  top: -4%;
-  left: 55%;
-  width: 14%;
-  transform: translate3d(var(--glass-x, 0px), var(--glass-y, 0px), 0);
-}
-
 .intro {
   position: fixed;
   z-index: 5;
@@ -258,7 +241,6 @@ a { color: inherit; }
   transform: translateY(-.75rem);
 }
 
-.intro-logo { width: 6.2rem; filter: drop-shadow(0 6px 14px #5401166e); }
 .snap { position: relative; display: flex; gap: 2px; width: 100%; height: clamp(2.7rem, 9vw, 3.6rem); }
 .snap-piece {
   position: relative;
@@ -289,35 +271,21 @@ a { color: inherit; }
 .snap-flash, .snap-crumb { position: absolute; left: 50%; top: 50%; opacity: 0; }
 .snap-flash { width: 3rem; height: 3rem; border-radius: 50%; background: #ffe8ac; filter: blur(9px); }
 .snap-crumb { width: 10px; height: 8px; background: #df9b64; clip-path: polygon(12% 8%, 100% 30%, 64% 95%, 18% 72%); }
-.intro-track { width: 63%; height: 2px; background: #fff6e637; }
-.intro-track::after {
-  display: block;
-  height: 100%;
-  background: #fff4df;
-  content: "";
-  transform-origin: left;
-  animation: load-track .72s ease-out both;
-}
 
-.is-snapping .intro-logo, .is-snapping .intro-track { animation: dissolve .28s both; }
 .is-snapping .snap-piece-left { --travel: -115%; --angle: -24deg; animation: snap-away .55s both; }
 .is-snapping .snap-piece-right { --travel: 115%; --angle: 24deg; animation: snap-away .55s both; }
 .is-snapping .snap-crumb { animation: scatter .49s ease-out both; }
 .is-snapping .snap-flash { animation: flash .32s ease-out both; }
 
-.stage.is-loading :is(.site-header, .hero-copy, .hero-art) { visibility: hidden; }
-.stage.is-revealing :is(.brand, .main-nav, .buy-link, .menu-toggle, .headline-art, .hero-copy p, .hero-actions .button, .product, .glass) {
+.stage.is-loading :is(.site-header, .hero-copy) { visibility: hidden; }
+.stage.is-revealing :is(.brand, .main-nav, .buy-link, .menu-toggle, .headline-art, .hero-copy p, .hero-actions .button) {
   animation: pop-in var(--duration, .57s) var(--delay, .14s) cubic-bezier(.18, .8, .26, 1) both;
 }
 .stage.is-revealing .headline-art { --delay: .15s; --pop-x: -15px; --pop-angle: -3deg; }
 .stage.is-revealing .hero-copy p { --delay: .29s; }
 .stage.is-revealing .hero-actions .button { --delay: .36s; }
 .stage.is-revealing .hero-actions .button + .button { --delay: .42s; }
-.stage.is-revealing .product { --delay: .03s; --duration: .79s; --pop-x: 36px; --pop-y: 13px; --pop-angle: 5deg; }
-.stage.is-revealing .glass { --delay: .16s; --duration: .72s; --pop-x: 18px; --pop-y: 38px; --pop-angle: -14deg; }
 
-@keyframes load-track { from { transform: scaleX(.08); } to { transform: scaleX(1); } }
-@keyframes dissolve { to { opacity: 0; transform: scale(.93); } }
 @keyframes flash {
   0% { opacity: .9; transform: translate(-50%, -50%) scale(.6); }
   100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); }
@@ -418,7 +386,6 @@ a { color: inherit; }
   .hero-copy p { max-width: 26rem; }
   .hero-actions { margin-top: 1.25rem; gap: .55rem; }
   .hero-actions .button-face { font-size: clamp(.77rem, 3.4vw, .95rem); }
-  .hero-art { position: relative; inset: auto; justify-self: end; width: min(100%, 41rem); margin-top: 1.15rem; }
 }
 
 @keyframes menu-open {
