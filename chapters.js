@@ -207,7 +207,7 @@
   }
 
   function buildFilm() {
-    const mobile = innerWidth < 900;
+    const pack = document.querySelector(".travel-pack");
     const tl = gsap.timeline({
       defaults: { ease: "power2.inOut" },
       onUpdate: syncScenes,
@@ -216,16 +216,21 @@
         invalidateOnRefresh: true,
       },
     });
-    // The opening starts at the fracture in the hero bar.
-    const origin = mobile ? "51% 70%" : "72% 54%";
-    tl.to(".hero-art", { scale: 1.74, rotation: -9, transformOrigin: "51% 55%", duration: .87 }, 0)
-      .to(".hero-copy", { xPercent: -33, yPercent: -16, opacity: 0, duration: .67 }, 0)
-      .to(".site-header", { yPercent: -120, duration: .49 }, .04)
-      .set(range, { visibility: "visible" }, .1)
-      .fromTo(range, { clipPath: "circle(0% at " + origin + ")" },
-        { clipPath: "circle(125% at " + origin + ")", duration: .96 }, .1)
-      .from(".range-intro h2 span", { xPercent: i => i ? 90 : -90, stagger: .07, duration: .7 }, .17)
-      .from(".range-controls, .range-tail", { opacity: 0, y: 24, duration: .35 }, .74)
+    const packSize = () => cards[0].offsetWidth * .91;
+    const heroTear = "polygon(51% 0,100% 0,100% 100%,49% 100%,51% 86%,49% 74%,51% 61%,49% 49%,51% 37%,49% 24%,51% 12%)";
+    const open = "polygon(-4% 0,100% 0,100% 100%,-4% 100%,-4% 86%,-4% 74%,-4% 61%,-4% 49%,-4% 37%,-4% 24%,-4% 12%)";
+    const fold = "polygon(100% 0,100% 0,100% 100%,100% 100%,100% 86%,100% 74%,100% 61%,100% 49%,100% 37%,100% 24%,100% 12%)";
+    tl.fromTo(pack, { top: "43%", width: () => Math.min(innerWidth * .76, innerHeight * .75, 660), rotation: -8 },
+      { top: "51%", width: packSize, rotation: -21, duration: .99 }, .04)
+      .to(".hero-copy", { yPercent: -30, opacity: 0, duration: .46 }, .05)
+      .to(".site-header", { yPercent: -120, duration: .48 }, .28)
+      .set(range, { visibility: "visible" }, .32)
+      .fromTo(range, { clipPath: fold }, { clipPath: heroTear, duration: .29 }, .33)
+      .to(range, { clipPath: open, duration: .37 }, .62)
+      .from(".range-intro h2 span", { y: 28, opacity: 0, stagger: .05, duration: .34 }, .56)
+      .from(".range-controls, .range-tail", { opacity: 0, y: 24, duration: .31 }, .77)
+      .fromTo(cards[0].querySelector("img"), { visibility: "hidden" }, { visibility: "visible", immediateRender: true, duration: .001 }, 1.029)
+      .set(pack, { visibility: "hidden" }, 1.03)
       .set(stage, { visibility: "hidden" }, 1.09);
 
     wall.index = 0;
@@ -236,7 +241,7 @@
       return "inset(" + y + "px " + x + "px " + (y - range.clientHeight * .02) +
         "px " + x + "px round " + cards[0].offsetWidth * .075 + "px)";
     };
-    tl.from(".range-track", { yPercent: 46, rotation: -7, duration: .74 }, .32)
+    tl.from(cards.slice(1), { opacity: 0, duration: .37 }, .69)
       .to(wall, { index: cards.length - 1, ease: "none", duration: last - stops[0], onUpdate: arrange }, stops[0])
       .set(race, { visibility: "visible" }, 3.36)
       .fromTo(race, { clipPath: aperture, opacity: 0 },
@@ -400,3 +405,4 @@
   matchMedia("(max-width: 899px)").addEventListener("change", setup);
   setup();
 })();
+
