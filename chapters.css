@@ -750,11 +750,11 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 }
 .hero-painting {
   position: absolute;
-  top: var(--hand-y);
+  top: 51%;
   left: 50%;
-  translate: -50% calc(-1 * var(--hand-y));
+  translate: calc(-1 * var(--hand-x)) calc(-1 * var(--hand-y));
   width: 100%;
-  height: max(100%, 51vw);
+  height: max(106%, 51vw);
   max-width: none;
 }
 .hero-plate::after {
@@ -790,8 +790,8 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 .aureole, .hero-static-pack, .film-on .travel-pack {
   display: block;
   position: absolute;
-  left: var(--hand-x);
-  top: var(--hand-y);
+  left: 50%;
+  top: 51%;
   width: var(--wrapper);
   translate: -50% -50%;
   pointer-events: none;
@@ -800,13 +800,13 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
   z-index: 2;
   filter: drop-shadow(.2rem .8rem .5rem #25100666);
 }
-.hero-static-pack { rotate: -12deg; }
+.hero-static-pack, .film-on .travel-pack { rotate: -21deg; }
 .film-on .hero-static-pack { visibility: hidden; }
 .aureole {
   width: calc(var(--wrapper) * 1.65);
   color: #ffe4a7;
   background: radial-gradient(ellipse closest-side, #ffc3636b, transparent);
-  rotate: -12deg;
+  rotate: -21deg;
   opacity: .92;
 }
 .aureole svg {
@@ -889,14 +889,14 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 
 @media (max-aspect-ratio: 7/5) {
   .film { --hand-x: 48.7%; --hand-y: 52.4%; --wrapper: 16vw; }
-  .hero-painting { width: max(100%, 84svh); height: max(100%, 82vw); }
+  .hero-painting { width: max(104%, 84svh); height: max(104%, 82vw); }
   .hero h1 { font-size: 9.5vw; }
   .hero-lettering { top: 24%; }
   .headline-break { margin-left: -.5em; }
   .headline-kitkat { margin-right: -.45em; }
 }
 @media (max-aspect-ratio: 2/3) {
-  .hero-painting { width: 100%; height: max(100%, 175vw); }
+  .hero-painting { width: 108%; height: max(120%, 175vw); }
   .film { --hand-x: 47%; --hand-y: 59.5%; --wrapper: min(32vw, 22svh); }
   .hero-lettering { top: 27%; }
   .hero h1 { font-size: min(17.4vw, 12svh); }

@@ -223,16 +223,8 @@
       const edge = x => seam.map((offset, i) => (x + offset) + "% " + i * 10 + "%");
       return "polygon(" + [...edge(50 - gap), ...edge(50 + gap).reverse()].join(",") + ")";
     }
-    // Anchor the wrapper between the painted hands, then bring it forward
-    // and down before it settles into the centre of the gallery.
-    const restingPack = stage.querySelector(".hero-static-pack");
-    const home = property => () => getComputedStyle(restingPack)[property];
-    // Always centre by percentage, even when GSAP reads a pixel translation.
-    gsap.set(pack, { x: 0, y: 0, xPercent: -50, yPercent: -50 });
-    tl.fromTo(pack, { top: home("top"), left: home("left"), width: home("width"), rotation: -12 },
-      { top: "63%", left: "50%", rotation: -6, duration: .28 }, .04)
-      .to(pack, { top: "51%", rotation: -21, duration: .54 }, .32)
-      .to(pack, { width: packSize, duration: .99 }, .04)
+    // Hero and card share a centre and angle. Only the wrapper size changes.
+    tl.to(pack, { width: packSize, duration: .99, ease: "power1.inOut" }, .04)
       .to(".aureole", { scale: 1.8, opacity: 0, duration: .27 }, .01)
       .to(".hero-plate", { scale: 1.4, duration: .82 }, .02)
       .to(".headline-break", { xPercent: -28, yPercent: -65, opacity: 0, duration: .44 }, .05)
