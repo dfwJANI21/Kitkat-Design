@@ -748,7 +748,15 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
   transform-origin: 50% 55%;
   pointer-events: none;
 }
-.hero-painting { width: 100%; height: 100%; }
+.hero-painting {
+  position: absolute;
+  top: var(--hand-y);
+  left: 50%;
+  translate: -50% calc(-1 * var(--hand-y));
+  width: 100%;
+  height: max(100%, 51vw);
+  max-width: none;
+}
 .hero-plate::after {
   content: "";
   position: absolute;
@@ -762,7 +770,7 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 }
 .hero-lettering {
   position: absolute;
-  top: 27%;
+  top: 25.8%;
   left: 50%;
   transform: translate(-50%, -50%);
   color: #fff9e9;
@@ -770,12 +778,13 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
   text-shadow: 0 .015em .12em #30241238;
 }
 .hero h1 {
-  font: 400 min(8.5vw, 15svh)/.88 "Instrument Serif", "Times New Roman", serif;
-  letter-spacing: -.056em;
+  font: 400 min(8.5vw, 14.25svh)/.9 "Instrument Serif", "Times New Roman", serif;
+  letter-spacing: -.037em;
+  word-spacing: .035em;
   margin: 0;
 }
 .headline-line, .headline-line span { display: block; white-space: nowrap; }
-.headline-line em { font-weight: 400; letter-spacing: -.045em; }
+.headline-line em { font-weight: 400; letter-spacing: -.03em; }
 .headline-break { margin-left: -.88em; }
 .headline-kitkat { margin-right: -.8em; }
 .aureole, .hero-static-pack, .film-on .travel-pack {
@@ -878,20 +887,31 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
   100% { scale: 1; }
 }
 
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 7/5) {
+  .film { --hand-x: 48.7%; --hand-y: 52.4%; --wrapper: 16vw; }
+  .hero-painting { width: max(100%, 84svh); height: max(100%, 82vw); }
+  .hero h1 { font-size: 9.5vw; }
+  .hero-lettering { top: 24%; }
+  .headline-break { margin-left: -.5em; }
+  .headline-kitkat { margin-right: -.45em; }
+}
+@media (max-aspect-ratio: 2/3) {
+  .hero-painting { width: 100%; height: max(100%, 175vw); }
   .film { --hand-x: 47%; --hand-y: 59.5%; --wrapper: min(32vw, 22svh); }
   .hero-lettering { top: 27%; }
-  .hero h1 { font-size: min(16.8vw, 12svh); }
+  .hero h1 { font-size: min(17.4vw, 12svh); }
   .headline-break { margin-left: -.32em; }
   .headline-kitkat { margin-right: -.3em; }
   .aureole { width: calc(var(--wrapper) * 1.85); }
+}
+@media (max-width: 540px) and (max-aspect-ratio: 1/1) {
   .break-seal { bottom: 8svh; width: clamp(72px, 10svh, 112px); }
   .hero-actions { bottom: 2.5%; }
 }
 @media (min-aspect-ratio: 19/10), (max-height: 640px) {
   .header-inner { min-height: 0; padding-block: .35rem; }
   .brand { width: max(3.6rem, 10svh); }
-  .hero h1 { font-size: min(12.5svh, 16vw); }
+  .hero h1 { font-size: min(12svh, 16vw); }
   .hero-lettering { top: 29%; }
   .break-seal { width: 68px; }
 }

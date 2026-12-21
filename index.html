@@ -51,7 +51,8 @@
   <div class="stage">
     <div class="hero-plate" aria-hidden="true">
       <picture>
-        <source media="(max-aspect-ratio: 1/1)" srcset="assets/break-florence-mobile.webp">
+        <source media="(max-aspect-ratio: 2/3)" srcset="assets/break-florence-mobile.webp">
+        <source media="(max-aspect-ratio: 7/5)" srcset="assets/break-florence-square.webp">
         <img class="hero-painting" src="assets/break-florence.webp" alt="" fetchpriority="high">
       </picture>
     </div>
@@ -98,10 +99,10 @@
                 <use href="#etch" transform="rotate(30)"/>
               </g>
             </defs>
-            <use href="#rays"/>
+            <use href="#rays" transform="scale(1 .84)"/>
             <use href="#rays" transform="rotate(180)"/>
             <use href="#gleam" x="-60" y="-46"/>
-            <use href="#gleam" x="38" y="-71"/>
+            <use href="#gleam" x="38" y="-60"/>
             <use href="#gleam" x="56" y="47"/>
             <use href="#gleam" x="-39" y="64"/>
           </svg>
