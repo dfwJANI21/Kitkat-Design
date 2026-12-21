@@ -223,11 +223,20 @@
       const edge = x => seam.map((offset, i) => (x + offset) + "% " + i * 10 + "%");
       return "polygon(" + [...edge(50 - gap), ...edge(50 + gap).reverse()].join(",") + ")";
     }
-    tl.fromTo(pack, { top: "48%", width: () => stage.querySelector(".hero-static-pack").offsetWidth, rotation: -12 },
-      { top: "51%", width: packSize, rotation: -21, duration: .99 }, .04)
-      .to(".hero-plate", { scale: 1.38, duration: .82 }, .02)
-      .to(".headline-break", { xPercent: -64, yPercent: -32, opacity: 0, duration: .48 }, .05)
-      .to(".headline-kitkat", { xPercent: 64, yPercent: 32, opacity: 0, duration: .48 }, .05)
+    // Anchor the wrapper between the painted hands, then bring it forward
+    // and down before it settles into the centre of the gallery.
+    const restingPack = stage.querySelector(".hero-static-pack");
+    const home = property => () => getComputedStyle(restingPack)[property];
+    // Always centre by percentage, even when GSAP reads a pixel translation.
+    gsap.set(pack, { x: 0, y: 0, xPercent: -50, yPercent: -50 });
+    tl.fromTo(pack, { top: home("top"), left: home("left"), width: home("width"), rotation: -12 },
+      { top: "63%", left: "50%", rotation: -6, duration: .28 }, .04)
+      .to(pack, { top: "51%", rotation: -21, duration: .54 }, .32)
+      .to(pack, { width: packSize, duration: .99 }, .04)
+      .to(".aureole", { scale: 1.8, opacity: 0, duration: .27 }, .01)
+      .to(".hero-plate", { scale: 1.4, duration: .82 }, .02)
+      .to(".headline-break", { xPercent: -28, yPercent: -65, opacity: 0, duration: .44 }, .05)
+      .to(".headline-kitkat", { xPercent: 28, yPercent: -45, opacity: 0, duration: .44 }, .1)
       .to(".hero-actions", { yPercent: 130, opacity: 0, duration: .36 }, .08)
       .to(".site-header", { yPercent: -120, duration: .48 }, .28)
       .set(range, { visibility: "visible" }, .32)
