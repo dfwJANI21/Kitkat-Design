@@ -677,37 +677,6 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 
 /* A single pack stays above the moving scenes until it reaches the first card. */
 .travel-pack { display: none; }
-.hero-static-pack {
-  grid-row: 1;
-  justify-self: center;
-  width: min(74vw, 58svh, 620px);
-  rotate: -8deg;
-  margin-block: -9% -14%;
-}
-.hero { align-content: center; justify-items: center; }
-.hero-copy {
-  width: min(94%, 66rem);
-  max-width: none;
-  padding: 0 1rem 2rem;
-  text-align: center;
-}
-.hero-copy p { display: none; }
-.hero-actions { justify-content: center; margin-top: .6rem; }
-.hero .headline-art { width: min(78vw, 28rem, 53svh); margin-inline: auto; }
-.film-on .hero { align-content: end; }
-.film-on .hero-static-pack { display: none; }
-.film-on .travel-pack {
-  display: block;
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  top: 43%;
-  width: min(76vw, 75svh, 660px);
-  height: auto;
-  translate: -50% -50%;
-  pointer-events: none;
-  filter: drop-shadow(0 1.1rem .6rem #35020054);
-}
 .intro { background: transparent; }
 .intro-panel {
   inset: 0;
@@ -736,119 +705,6 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 .snap-piece-right { clip-path: polygon(49% 0,100% 0,100% 100%,49% 100%,51% 66%,50% 42%); }
 .snap-piece::before, .snap-piece::after { display: none; }
 
-/* Cream stock, a printed red band and two macro details frame the Original pack. */
-.stage {
-  background:
-    repeating-linear-gradient(117deg, #71250504 0 1px, transparent 1px 5px),
-    radial-gradient(ellipse at 47% 32%, #fffaf0 10%, #ffeed3 59%, #eabb85 130%);
-}
-.stage .site-header {
-  --nav-rim: #79152a33;
-  --nav-surface: #73122aec;
-}
-.hero-plate {
-  position: absolute;
-  inset: 0;
-  overflow: clip;
-  pointer-events: none;
-}
-.hero-plate::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 43%, #fffdf8 2%, transparent 52%),
-    radial-gradient(ellipse at 72% 69%, #e99b5655, transparent 54%);
-}
-.hero-arc {
-  position: absolute;
-  left: 50%;
-  top: 44%;
-  width: 135%;
-  height: 35%;
-  border: 1px solid #a82c1f24;
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-13deg);
-}
-.hero-arc::before {
-  position: absolute;
-  inset: 7% -2%;
-  content: "";
-  border: 1px solid #a82c1f19;
-  border-radius: inherit;
-}
-.hero-ingredient {
-  position: absolute;
-  width: clamp(14rem, 28vw, 34rem);
-  height: auto;
-  aspect-ratio: 1.48;
-  border-radius: 48% 49% 48% 49% / 68% 62% 61% 64%;
-  object-fit: cover;
-  box-shadow: 0 1.4rem 2rem #60281032;
-}
-.hero-wafer {
-  top: 18%;
-  left: -5%;
-  rotate: -21deg;
-  object-position: 42% 53%;
-}
-.hero-chocolate {
-  top: 42%;
-  right: -5%;
-  rotate: 20deg;
-  object-position: 55% 58%;
-}
-.hero-fragments {
-  position: absolute;
-  width: min(25vw, 25rem);
-  top: 55%;
-  left: 9%;
-  rotate: 15deg;
-  filter: drop-shadow(0 4px 5px #50240a70);
-}
-.hero-glint {
-  position: absolute;
-  top: 19%;
-  right: 19%;
-  width: 13%;
-  aspect-ratio: 1;
-  background: radial-gradient(#fff8d2 0 3%, transparent 7%) center / 21px 21px;
-  mask-image: radial-gradient(black, transparent 70%);
-  rotate: -19deg;
-}
-.hero-copy {
-  position: relative;
-  display: grid;
-  width: 100%;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: clamp(.8rem, 2vw, 2rem);
-  padding: clamp(1.25rem, 3vh, 2.5rem) var(--gutter);
-  text-align: left;
-  color: #fff2d7;
-  border-top: 1px solid #ffdfae85;
-  background: linear-gradient(100deg, #89051bf0, #b20922e3 62%, #690215ed),
-    url("assets/red-foil.webp") center 73% / cover;
-  box-shadow: 0 -.65rem 2.3rem #6d150d1c;
-}
-.hero .headline-art {
-  width: min(55vw, 64svh, 47rem);
-  margin-inline: 0;
-}
-.hero h1 { margin: 0; }
-.hero-actions { margin: 0; justify-content: end; }
-.hero-static-pack {
-  position: relative;
-  z-index: 0;
-  width: min(86vw, 86svh, 760px);
-  rotate: -12deg;
-  margin-block: -4% -12%;
-}
-.film-on .travel-pack {
-  top: 44%;
-  width: min(86vw, 86svh, 760px);
-  filter: drop-shadow(.5rem 1.1rem .85rem #57230955);
-}
-.stage.is-loading .hero-copy { visibility: hidden; }
 .intro-panel {
   background: radial-gradient(ellipse at 50% 49%, #8d441bdd, #2c0907f5 62%, #190605),
     url("assets/red-foil.webp") center / cover;
@@ -860,19 +716,122 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
   background: linear-gradient(158deg, #ecaf6d, #6d341b 54%, #2d0e08 91%);
   box-shadow: inset 0 1px 1px #fff2ab8f;
 }
-@media (max-width: 759px) {
-  .hero-copy {
-    grid-template-columns: 1fr;
-    gap: .9rem;
-    justify-items: center;
-    padding: 1rem .85rem 1.35rem;
-    text-align: center;
+
+/* The two crops of the original slogan part around the same pack that lands
+   in the gallery. All three are registered to the centre of the stage. */
+.stage {
+  min-height: max(100svh, 33rem);
+}
+.hero-plate {
+  position: absolute;
+  inset: -2%;
+  translate: var(--scene-x, 0px) var(--scene-y, 0px);
+  pointer-events: none;
+}
+.hero-splash { width: 100%; height: 100%; }
+.hero-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#42000a87, transparent 18%, transparent 70%, #65000d80);
+}
+.hero, .hero-copy, .hero-lettering {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+.hero h1 { margin: 0; }
+.hero-lettering { filter: drop-shadow(0 5px 8px #5e00046e); }
+.headline-line {
+  display: block;
+  position: absolute;
+  width: min(77vw, 81svh);
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -8deg;
+  overflow: clip;
+}
+.headline-art { position: absolute; inset: 0; }
+.headline-break {
+  top: 21.5%;
+  margin-left: -5svh;
+  aspect-ratio: 1320 / 268;
+}
+.headline-kitkat {
+  top: 73%;
+  margin-left: 5svh;
+  aspect-ratio: 1320 / 204;
+}
+.headline-kitkat img { margin-top: -20.303%; }
+.stage.is-revealing .headline-kitkat img { --delay: .24s; --pop-x: 20px; }
+.hero-actions {
+  position: absolute;
+  inset: auto 0 5%;
+  justify-content: center;
+  margin: 0;
+}
+.hero-actions .button-outline .button-face { background: #71000c9c; }
+.hero-static-pack, .film-on .travel-pack {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 48%;
+  width: min(90vw, 62svh);
+  translate: -50% -50%;
+  pointer-events: none;
+  filter: drop-shadow(0 1.3rem .95rem #56000e77);
+}
+.hero-static-pack { rotate: -12deg; }
+@media (min-aspect-ratio: 19/10) {
+  .header-inner { min-height: 0; padding-block: .35rem; }
+  .brand { width: 10svh; min-width: 3.6rem; }
+}
+.film-on .hero-static-pack { visibility: hidden; }
+.stage.is-revealing .hero-splash { animation: splash-open .92s cubic-bezier(.2,.78,.16,1) both; }
+.film:has(.stage.is-revealing) .travel-pack { animation: pack-pop .76s cubic-bezier(.2,.7,.24,1) both; }
+@keyframes splash-open {
+  from { scale: 1.28; }
+  to { scale: 1; }
+}
+@keyframes pack-pop {
+  0% { scale: .45; }
+  60% { scale: 1.07; }
+  100% { scale: 1; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .hero-plate { inset: -3%; }
+  .hero-splash {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    rotate: 90deg;
+    max-width: none;
+    width: 128svh;
+    height: 110vw;
   }
-  .hero .headline-art { width: min(77vw, 42svh); }
-  .hero-actions { justify-content: center; }
-  .hero-wafer { left: -18%; top: 17%; }
-  .hero-chocolate { right: -23%; top: 52%; }
-  .hero-ingredient { width: min(57vw, 16rem); }
-  .hero-fragments { width: 46vw; top: 57%; left: -4%; }
-  .hero-arc { width: 180%; }
+  .headline-line { width: min(95vw, 76svh); margin-left: 0; }
+  .headline-break { top: 21.5%; }
+  .headline-kitkat { top: 74%; }
+  .hero-actions { bottom: 8%; }
+}
+@media (max-aspect-ratio: 3/5) {
+  .headline-break { top: 25%; }
+  .headline-kitkat { top: 71%; }
+}
+@media (max-width: 360px) {
+  .hero-actions { gap: .4rem; }
+  .hero-actions .button-face { padding-inline: .62rem; }
+}
+@media (max-height: 609px) {
+  .hero-plate { inset: -4%; }
+  .hero-splash { width: 100%; height: 100%; rotate: none; }
+  .headline-line { width: min(80vw, 21rem); rotate: -5deg; }
+  .headline-break { top: 24%; }
+  .hero-static-pack { width: min(80vw, 17rem); }
+  .hero-actions { bottom: 4%; }
 }

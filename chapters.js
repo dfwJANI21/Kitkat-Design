@@ -217,19 +217,21 @@
       },
     });
     const packSize = () => cards[0].offsetWidth * .91;
-    const heroTear = "polygon(51% 0,100% 0,100% 100%,49% 100%,51% 86%,49% 74%,51% 61%,49% 49%,51% 37%,49% 24%,51% 12%)";
-    const open = "polygon(-4% 0,100% 0,100% 100%,-4% 100%,-4% 86%,-4% 74%,-4% 61%,-4% 49%,-4% 37%,-4% 24%,-4% 12%)";
-    const fold = "polygon(100% 0,100% 0,100% 100%,100% 100%,100% 86%,100% 74%,100% 61%,100% 49%,100% 37%,100% 24%,100% 12%)";
-    tl.fromTo(pack, { top: "44%", width: () => Math.min(innerWidth * .86, innerHeight * .86, 760), rotation: -12 },
+    // The edges share one fracture line at rest, then part behind the pack.
+    const seam = [0, -1, .6, -.4, 1.6, -.8, 0, -1.4, -.6, 1, -.5];
+    function heroSplit(gap) {
+      const edge = x => seam.map((offset, i) => (x + offset) + "% " + i * 10 + "%");
+      return "polygon(" + [...edge(50 - gap), ...edge(50 + gap).reverse()].join(",") + ")";
+    }
+    tl.fromTo(pack, { top: "48%", width: () => stage.querySelector(".hero-static-pack").offsetWidth, rotation: -12 },
       { top: "51%", width: packSize, rotation: -21, duration: .99 }, .04)
-      .to(".hero-wafer", { xPercent: -31, yPercent: -15, rotation: -7, duration: .67 }, .08)
-      .to(".hero-chocolate", { xPercent: 37, yPercent: -9, rotation: 9, duration: .67 }, .08)
-      .to(".hero-fragments", { xPercent: -20, yPercent: -22, duration: .65 }, .08)
-      .to(".hero-copy", { yPercent: 65, opacity: 0, duration: .48 }, .08)
+      .to(".hero-plate", { scale: 1.38, duration: .82 }, .02)
+      .to(".headline-break", { xPercent: -64, yPercent: -32, opacity: 0, duration: .48 }, .05)
+      .to(".headline-kitkat", { xPercent: 64, yPercent: 32, opacity: 0, duration: .48 }, .05)
+      .to(".hero-actions", { yPercent: 130, opacity: 0, duration: .36 }, .08)
       .to(".site-header", { yPercent: -120, duration: .48 }, .28)
       .set(range, { visibility: "visible" }, .32)
-      .fromTo(range, { clipPath: fold }, { clipPath: heroTear, duration: .29 }, .33)
-      .to(range, { clipPath: open, duration: .37 }, .62)
+      .fromTo(range, { clipPath: heroSplit(0) }, { clipPath: heroSplit(52), duration: .66 }, .33)
       .from(".range-intro h2 span", { y: 28, opacity: 0, stagger: .05, duration: .34 }, .56)
       .from(".range-controls, .range-tail", { opacity: 0, y: 24, duration: .31 }, .77)
       .fromTo(cards[0].querySelector("img"), { visibility: "hidden" }, { visibility: "visible", immediateRender: true, duration: .001 }, 1.029)

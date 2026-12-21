@@ -26,8 +26,6 @@ a { color: inherit; }
 .skip-link:focus { transform: none; }
 
 .stage {
-  --foil-position: 50% 50%;
-  --foil-light: radial-gradient(ellipse at 63% 56%, #ec321e45, transparent 60%);
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
@@ -35,11 +33,7 @@ a { color: inherit; }
   min-height: 100svh;
   isolation: isolate;
   overflow: clip;
-  background:
-    var(--foil-light),
-    linear-gradient(100deg, #b0072047, transparent 63%),
-    url("assets/red-foil.webp") var(--foil-position) / cover no-repeat,
-    #8d091e;
+  background: #ca0016;
 }
 
 .chocolate-trail {
@@ -110,7 +104,7 @@ a { color: inherit; }
 
 .main-nav a:is(:hover, :focus-visible) { background: #fff2d8; color: var(--wine); }
 .main-nav a:focus-visible { outline-offset: -2px; outline-color: #850617; }
-.buy-link { justify-self: end; }
+.buy-link { justify-self: end; white-space: nowrap; }
 .buy-link .button-face { padding: .38rem .42rem .38rem 1rem; }
 .buy-arrow {
   display: grid;
@@ -124,41 +118,14 @@ a { color: inherit; }
 }
 .menu-toggle { display: none; }
 
-.hero {
-  position: relative;
-  z-index: 1;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  margin-top: -1rem;
-}
-
-.hero-copy {
-  z-index: 1;
-  width: min(48%, 62rem);
-  padding: 3.5rem 0 4rem var(--gutter);
-}
-
-.hero-lettering { transform: translate3d(var(--text-x, 0px), var(--text-y, 0px), 0); }
-.hero h1 { margin: 0 -.35rem 0 -.65rem; }
-.headline-art {
-  width: 100%;
-  filter: drop-shadow(0 6px 12px #66031465);
-}
-.hero-copy p {
-  max-width: 24rem;
-  margin: clamp(.95rem, 2vw, 1.75rem) 0 0;
-  color: #fff7ee;
-  font-size: clamp(.98rem, 1.32vw, 1.2rem);
-  line-height: 1.52;
-}
+.hero { z-index: 1; isolation: isolate; }
+.hero-lettering { translate: var(--text-x, 0px) var(--text-y, 0px); }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: .75rem;
-  margin-top: clamp(1.45rem, 2.5vw, 2.1rem);
-  transform: translate3d(var(--actions-x, 0px), var(--actions-y, 0px), 0);
+  translate: var(--actions-x, 0px) var(--actions-y, 0px);
 }
 .button {
   display: inline-flex;
@@ -278,11 +245,10 @@ a { color: inherit; }
 .is-snapping .snap-flash { animation: flash .32s ease-out both; }
 
 .stage.is-loading :is(.site-header, .hero-copy) { visibility: hidden; }
-.stage.is-revealing :is(.brand, .main-nav, .buy-link, .menu-toggle, .headline-art, .hero-copy p, .hero-actions .button) {
+.stage.is-revealing :is(.brand, .main-nav, .buy-link, .menu-toggle, .headline-art, .hero-actions .button) {
   animation: pop-in var(--duration, .57s) var(--delay, .14s) cubic-bezier(.18, .8, .26, 1) both;
 }
 .stage.is-revealing .headline-art { --delay: .15s; --pop-x: -15px; --pop-angle: -3deg; }
-.stage.is-revealing .hero-copy p { --delay: .29s; }
 .stage.is-revealing .hero-actions .button { --delay: .36s; }
 .stage.is-revealing .hero-actions .button + .button { --delay: .42s; }
 
@@ -306,11 +272,12 @@ a { color: inherit; }
   100% { opacity: 1; transform: none; }
 }
 
+@media (min-width: 760px) and (max-width: 890px) {
+  .header-inner { grid-template-columns: auto 1fr auto; }
+  .main-nav { justify-self: center; }
+}
+
 @media (max-width: 759px) {
-  .stage {
-    --foil-position: 61% 50%;
-    --foil-light: radial-gradient(ellipse at 57% 61%, #f2462448, transparent 70%);
-  }
   .header-inner {
     min-height: 4.5rem;
     grid-template-columns: 1fr auto auto;
@@ -380,11 +347,7 @@ a { color: inherit; }
   .menu-toggle:not([hidden]) + .main-nav a + a::before { inset: 0 .9rem auto; width: auto; height: 1px; }
   .menu-toggle:not([hidden]) + .main-nav a::after { color: #f4bb8d; content: "↗" / ""; }
   .menu-toggle:not([hidden]) + .main-nav a:is(:hover, :focus-visible)::after { color: var(--wine); }
-  .hero { align-content: start; margin-top: 0; }
-  .hero-copy { width: auto; max-width: 34rem; padding: clamp(1.7rem, 6vw, 3rem) var(--gutter) 0; }
-  .hero h1 { margin-inline: -.3rem; }
-  .hero-copy p { max-width: 26rem; }
-  .hero-actions { margin-top: 1.25rem; gap: .55rem; }
+  .hero-actions { gap: .55rem; }
   .hero-actions .button-face { font-size: clamp(.77rem, 3.4vw, .95rem); }
 }
 
