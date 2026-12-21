@@ -743,17 +743,27 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 }
 .hero-plate {
   position: absolute;
-  inset: -1.5%;
-  translate: var(--scene-x, 0px) var(--scene-y, 0px);
-  transform-origin: 50% 55%;
+  inset: 0;
   pointer-events: none;
 }
-.hero-painting {
+.hero-landscape, .figure-canvas picture, .hero-painting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-landscape {
+  object-fit: cover;
+  object-position: 50% 73%;
+}
+.figure-left { clip-path: url(#wide-left); }
+.figure-right { clip-path: url(#wide-right); }
+.figure-canvas {
   position: absolute;
   top: 51%;
   left: 50%;
   translate: calc(-1 * var(--hand-x)) calc(-1 * var(--hand-y));
-  width: 100%;
+  width: 103%;
   height: max(106%, 51vw);
   max-width: none;
 }
@@ -870,13 +880,11 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
   45% { opacity: 0; translate: 0 15px; }
   46% { opacity: 0; translate: 0 -15px; }
 }
-.stage.is-revealing .hero-painting { animation: approach 1.05s cubic-bezier(.2,.78,.16,1) both; }
 .stage.is-revealing .headline-line span { animation: lettering .74s .08s cubic-bezier(.18,.78,.2,1) both; }
 .stage.is-revealing .headline-kitkat span { animation-delay: .18s; }
 .stage.is-revealing .break-seal { animation: pop-in .62s .36s both; }
 .stage.is-revealing .aureole svg { animation: gild .75s .22s both; }
 .film:has(.stage.is-revealing) .travel-pack { animation: gild .8s cubic-bezier(.2,.7,.24,1) both; }
-@keyframes approach { from { scale: 1.14; } }
 @keyframes lettering {
   from { clip-path: inset(0 0 100%); translate: 0 35%; }
   to { clip-path: inset(-25% -20% -25%); }
@@ -889,14 +897,18 @@ html:not(.film-on) .range-chapter { overflow-x: clip; }
 
 @media (max-aspect-ratio: 7/5) {
   .film { --hand-x: 48.7%; --hand-y: 52.4%; --wrapper: 16vw; }
-  .hero-painting { width: max(104%, 84svh); height: max(104%, 82vw); }
+  .figure-left { clip-path: url(#middle-left); }
+  .figure-right { clip-path: url(#middle-right); }
+  .figure-canvas { width: max(104%, 84svh); height: max(104%, 82vw); }
   .hero h1 { font-size: 9.5vw; }
   .hero-lettering { top: 24%; }
   .headline-break { margin-left: -.5em; }
   .headline-kitkat { margin-right: -.45em; }
 }
 @media (max-aspect-ratio: 2/3) {
-  .hero-painting { width: 108%; height: max(120%, 175vw); }
+  .figure-left { clip-path: url(#tall-left); }
+  .figure-right { clip-path: url(#tall-right); }
+  .figure-canvas { width: 108%; height: max(105%, 175vw); }
   .film { --hand-x: 47%; --hand-y: 59.5%; --wrapper: min(32vw, 22svh); }
   .hero-lettering { top: 27%; }
   .hero h1 { font-size: min(17.4vw, 12svh); }

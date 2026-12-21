@@ -50,11 +50,91 @@
   <img class="travel-pack" src="assets/pack-0.webp" alt="" width="900" height="900" fetchpriority="high">
   <div class="stage">
     <div class="hero-plate" aria-hidden="true">
-      <picture>
-        <source media="(max-aspect-ratio: 2/3)" srcset="assets/break-florence-mobile.webp">
-        <source media="(max-aspect-ratio: 7/5)" srcset="assets/break-florence-square.webp">
-        <img class="hero-painting" src="assets/break-florence.webp" alt="" fetchpriority="high">
-      </picture>
+      <img class="hero-landscape" src="assets/florence-landscape.webp" alt="" fetchpriority="high">
+      <!-- Trace the painted silhouettes in each source image's own pixel coordinates. -->
+      <svg width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id="wide-left" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0005980861 0.0010626993)" clip-rule="evenodd"
+              d="M0 60 Q27 65 48 109 Q50 84 77 76 Q89 23 37 30 Q20 40 0 26 L0 21 Q16 29 41 23 Q91 15 93 55 Q97 76 78 83
+                 Q61 104 86 110 C108 85 184 110 157 161 Q193 157 205 173 C238 152 264 173 271 202 Q328 213 322 244
+                 Q341 257 331 276 L322 278 Q335 290 317 303 L314 320 L324 345 Q325 352 310 353 L307 362 L300 371
+                 L301 378 L294 383 Q295 404 279 404 L235 398 Q258 410 231 436 L249 429 L266 437 Q301 400 347 403
+                 C392 387 416 426 439 438 L450 472 L461 469 L455 484 L472 481 L471 487 L548 482 L610 493 L669 504
+                 L713 519 Q711 528 691 521 L649 516 L665 532 L662 574 Q651 576 654 552 L645 551 Q645 560 631 577
+                 Q623 574 633 554 L631 546 L625 568 Q615 570 621 544 L612 535 L563 524 L552 519 L471 542 Q482 569 454 584
+                 Q462 614 409 623 Q392 643 361 642 Q329 690 257 688 L253 706 Q300 729 311 773 Q350 787 360 826 L379 827
+                 C416 778 492 831 490 867 Q472 875 445 855 L414 856 C357 916 292 899 257 905 L244 941 H0Z M96 145
+                 Q126 135 118 177 L136 160 Q134 127 96 136Z"/>
+          </clipPath>
+          <clipPath id="wide-right" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0005980861 0.0010626993)" clip-rule="evenodd"
+              d="M1672 239 L1640 271 Q1654 242 1620 239 Q1639 212 1591 206 Q1586 181 1551 190 Q1536 161 1502 182
+                 Q1479 172 1460 205 Q1415 186 1419 226 Q1374 226 1399 259 Q1366 291 1413 300 L1418 304 L1410 330
+                 Q1412 340 1428 338 L1434 353 L1446 368 Q1446 397 1481 388 L1504 385 L1497 391 Q1462 385 1448 409
+                 L1423 408 L1419 416 L1390 400 L1359 400 L1294 430 L1280 455 L1242 443 L1224 454 L1196 443 L1182 459
+                 L1149 454 Q1129 436 1097 440 L1044 440 Q1032 457 1093 458 L1084 468 L1068 475 L1062 470 L1056 480
+                 L1048 480 L1044 468 L1037 469 L1044 476 L1043 481 L1028 481 Q1017 462 1009 472 L1020 486 Q983 480 981 495
+                 L1009 498 L1048 513 L1059 525 Q1109 533 1155 508 L1179 512 L1175 533 L1187 547 L1185 560 L1207 568
+                 L1212 584 L1235 587 L1248 570 Q1276 597 1301 593 Q1318 630 1359 629 Q1414 676 1464 625 L1502 630
+                 Q1517 660 1542 665 Q1562 703 1628 712 Q1646 759 1672 780Z"/>
+          </clipPath>
+          <clipPath id="middle-left" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0007974482 0.0007974482)" clip-rule="evenodd"
+              d="M0 300 Q28 311 34 332 Q35 298 67 293 C74 245 25 273 0 255 L0 243 C60 229 113 266 61 306 Q43 330 75 320
+                 Q133 312 136 371 Q159 363 169 388 Q213 360 221 410 Q267 407 262 431 Q285 437 265 457 L260 475 L260 491
+                 L269 509 Q267 516 255 517 L254 524 L247 534 L243 536 Q244 564 218 556 L186 550 L184 565 L166 582
+                 Q191 576 194 597 L230 571 L282 562 Q305 559 344 599 L350 626 L363 625 L355 634 L365 632 L365 639
+                 L412 635 L478 647 L505 652 L534 665 Q532 672 510 665 L486 663 L498 673 L494 705 Q486 707 489 688
+                 L484 687 L472 707 Q464 704 473 684 L469 681 L465 701 Q458 701 465 678 L456 673 L414 663 L359 679
+                 Q370 697 347 708 Q353 739 320 746 Q306 751 284 749 Q264 788 195 786 L192 798 L218 824 L226 846
+                 Q252 855 256 891 C279 847 338 867 335 910 L288 902 Q250 957 171 947 L150 994 L74 1019 Q48 1064 0 1053Z
+                 M77 347 Q99 332 116 363 L109 373 Q99 354 77 347Z"/>
+          </clipPath>
+          <clipPath id="middle-right" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0007974482 0.0007974482)" clip-rule="evenodd"
+              d="M1254 451 L1231 465 Q1246 447 1223 438 Q1234 416 1204 414 Q1215 397 1180 389 Q1172 368 1151 377
+                 Q1149 329 1110 345 Q1080 330 1072 365 Q1032 351 1035 386 Q1014 377 1006 409 Q982 433 1022 448 L1032 452
+                 L1025 474 Q1022 484 1039 482 L1042 492 L1057 505 Q1052 521 1072 524 L1102 519 L1094 526 Q1063 521 1045 558
+                 L1016 546 L988 549 L938 580 L930 603 L895 595 L882 603 L860 597 L849 611 L826 609 Q808 596 780 600
+                 L736 602 Q731 613 775 615 L761 628 L754 625 L745 635 L739 635 L739 624 L733 625 L737 635 L727 636
+                 Q716 621 711 630 L718 642 Q696 636 689 646 L720 650 L740 661 L753 670 L788 670 L835 652 L851 653
+                 L848 670 L857 678 L858 690 L872 693 L878 708 L896 711 L908 696 Q922 713 950 710 Q965 737 997 738
+                 Q1033 767 1084 728 L1109 729 Q1120 752 1140 758 Q1172 800 1217 805 Q1234 853 1254 865Z"/>
+          </clipPath>
+          <clipPath id="tall-left" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0011574074 0.0005491488)" clip-rule="evenodd"
+              d="M0 588 C54 597 40 645 23 655 Q12 679 33 685 Q87 666 96 737 Q132 739 142 785 Q187 799 161 834 Q174 858 150 853
+                 L150 880 L157 908 Q156 917 143 916 L139 928 L131 936 L124 946 Q125 976 98 968 L66 961 Q47 959 0 1006
+                 L53 993 Q86 991 118 1039 L120 1070 L126 1081 L180 1067 L243 1074 L290 1079 L326 1092 Q324 1100 302 1094
+                 L267 1093 L281 1106 L282 1146 Q269 1145 273 1125 L265 1126 Q264 1134 255 1152 Q245 1150 255 1125
+                 L250 1122 L245 1144 Q237 1143 244 1127 L236 1113 L182 1103 L123 1132 Q138 1153 120 1164 L125 1179
+                 L106 1191 Q118 1238 76 1242 Q62 1266 23 1264 L0 1292Z M39 710 Q81 694 82 733 Q66 714 39 710Z"/>
+          </clipPath>
+          <clipPath id="tall-right" clipPathUnits="objectBoundingBox">
+            <path transform="scale(0.0011574074 0.0005491488)" clip-rule="evenodd"
+              d="M864 719 Q842 709 829 728 Q797 716 786 755 Q735 742 731 790 Q704 784 709 822 Q692 850 732 864 L742 870
+                 L731 899 Q729 913 748 909 L755 924 L770 942 Q769 970 797 966 L830 957 Q847 956 864 974 L864 998
+                 L843 995 L784 1021 L767 1048 L738 1036 L718 1045 L695 1033 L678 1050 L640 1044 Q610 1024 587 1028
+                 L542 1029 Q535 1047 589 1047 L575 1062 L564 1059 L554 1069 L543 1069 L544 1056 L536 1055 L537 1067
+                 L528 1068 Q518 1048 509 1055 L518 1073 Q481 1064 481 1081 L516 1086 L546 1101 L561 1113 L598 1117
+                 L654 1100 L672 1104 L665 1129 L679 1136 L674 1154 L697 1166 L704 1184 L725 1188 L735 1173 Q754 1204 791 1205
+                 Q805 1246 841 1253 L864 1259Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="figure-canvas">
+        <picture class="figure-left">
+          <source media="(max-aspect-ratio: 2/3)" srcset="assets/break-florence-mobile.webp">
+          <source media="(max-aspect-ratio: 7/5)" srcset="assets/break-florence-square.webp">
+          <img class="hero-painting" src="assets/break-florence.webp" alt="" fetchpriority="high">
+        </picture>
+        <picture class="figure-right">
+          <source media="(max-aspect-ratio: 2/3)" srcset="assets/break-florence-mobile.webp">
+          <source media="(max-aspect-ratio: 7/5)" srcset="assets/break-florence-square.webp">
+          <img class="hero-painting" src="assets/break-florence.webp" alt="" fetchpriority="high">
+        </picture>
+      </div>
     </div>
     <canvas class="chocolate-trail" aria-hidden="true"></canvas>
     <canvas class="chocolate-trail splash-cursor" aria-hidden="true"></canvas>

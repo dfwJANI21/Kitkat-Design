@@ -226,9 +226,10 @@
     // Hero and card share a centre and angle. Only the wrapper size changes.
     tl.to(pack, { width: packSize, duration: .99, ease: "power1.inOut" }, .04)
       .to(".aureole", { scale: 1.8, opacity: 0, duration: .27 }, .01)
-      .to(".hero-plate", { scale: 1.4, duration: .82 }, .02)
-      .to(".headline-break", { xPercent: -28, yPercent: -65, opacity: 0, duration: .44 }, .05)
-      .to(".headline-kitkat", { xPercent: 28, yPercent: -45, opacity: 0, duration: .44 }, .1)
+      .to(".figure-left, .figure-right", {
+        xPercent: i => i ? 43 : -43, ease: "power1.inOut", duration: .89,
+      }, .01)
+      .to(".hero-lettering", { opacity: 0, duration: .36 }, .05)
       .to(".hero-actions", { yPercent: 130, opacity: 0, duration: .36 }, .08)
       .to(".site-header", { yPercent: -120, duration: .48 }, .28)
       .set(range, { visibility: "visible" }, .32)
