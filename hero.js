@@ -62,8 +62,8 @@ async function revealHero() {
 
   stage.classList.add("is-loading");
   intro.hidden = false;
-  const artwork = [...document.querySelectorAll(".headline-art, .travel-pack, .hero-static-pack, .hero-splash")];
-  const decoded = Promise.allSettled(artwork.map((image) => image.decode?.()));
+  const artwork = [...document.querySelectorAll(".travel-pack, .hero-static-pack, .hero-painting")];
+  const decoded = Promise.allSettled([document.fonts.ready, ...artwork.map((image) => image.decode?.())]);
   await Promise.all([
     wait(revealTiming.minimumLoad),
     Promise.race([decoded, wait(revealTiming.maximumLoad)]),
@@ -107,8 +107,9 @@ splashCanvas.addEventListener("webglcontextlost", (event) => {
 });
 splashCanvas.addEventListener("webglcontextrestored", () => { fluid = undefined; });
 const depthLayers = [
-  [stage.querySelector(".hero-plate"), "scene", -17, -11],
-  [stage.querySelector(".hero-lettering"), "text", 10, 7],
+  [stage.querySelector(".hero-plate"), "scene", -7, -4],
+  [stage.querySelector(".hero-lettering"), "text", 8, 5],
+  [stage.querySelector(".aureole"), "light", 6, 4],
   [stage.querySelector(".hero-actions"), "actions", 7, 5],
 ];
 let frame = 0;

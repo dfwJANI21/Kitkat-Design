@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#d00820">
+  <meta name="theme-color" content="#193c40">
   <meta name="page-type" content="product">
   <meta name="site-kind" content="other">
   <meta name="description" content="Take a break with KitKat, the crispy wafer covered in smooth milk chocolate.">
@@ -12,6 +12,8 @@
   <meta property="og:image" content="assets/kitkat-snap.webp">
   <title>Have a break. Have a KitKat.</title>
   <link rel="icon" href="assets/kitkat-logo.webp" type="image/webp">
+  <link rel="preload" href="vendor/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="vendor/lenis.css">
   <link rel="stylesheet" href="chapters.css">
@@ -48,7 +50,10 @@
   <img class="travel-pack" src="assets/pack-0.webp" alt="" width="900" height="900" fetchpriority="high">
   <div class="stage">
     <div class="hero-plate" aria-hidden="true">
-      <img class="hero-splash" src="assets/hero-splash.webp" alt="" width="1586" height="992" fetchpriority="high">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="assets/break-florence-mobile.webp">
+        <img class="hero-painting" src="assets/break-florence.webp" alt="" fetchpriority="high">
+      </picture>
     </div>
     <canvas class="chocolate-trail" aria-hidden="true"></canvas>
     <canvas class="chocolate-trail splash-cursor" aria-hidden="true"></canvas>
@@ -77,17 +82,40 @@
       <div class="hero-copy">
         <div class="hero-lettering">
           <h1 id="hero-title">
-            <span class="headline-line headline-break">
-              <img class="headline-art" src="assets/break-headline.png" alt="Have a break. Have a KitKat." width="1320" height="472" fetchpriority="high">
-            </span>
-            <span class="headline-line headline-kitkat" aria-hidden="true">
-              <img class="headline-art" src="assets/break-headline.png" alt="" width="1320" height="472">
-            </span>
+            <span class="headline-line headline-break"><span>Have a <em>break.</em></span></span>
+            <span class="headline-line headline-kitkat"><span>Have a <em>KitKat.</em></span></span>
           </h1>
+        </div>
+        <div class="aureole" aria-hidden="true">
+          <svg viewBox="-100 -100 200 200" fill="currentColor">
+            <defs>
+              <path id="gleam" d="M0 -6 Q.6 -.5 4 0 Q.6 .5 0 6 Q-.6 .5 -4 0 Q-.6 -.5 0 -6Z"/>
+              <path id="etch" d="M0 -92L.6 -47H-.6Z M8 -67L6 -43H5Z M20 -73L12 -42H11Z M24 -57L18 -41H17Z"/>
+              <g id="rays">
+                <use href="#etch" transform="rotate(-60)"/>
+                <use href="#etch" transform="rotate(-30)"/>
+                <use href="#etch"/>
+                <use href="#etch" transform="rotate(30)"/>
+              </g>
+            </defs>
+            <use href="#rays"/>
+            <use href="#rays" transform="rotate(180)"/>
+            <use href="#gleam" x="-60" y="-46"/>
+            <use href="#gleam" x="38" y="-71"/>
+            <use href="#gleam" x="56" y="47"/>
+            <use href="#gleam" x="-39" y="64"/>
+          </svg>
         </div>
         <div class="hero-actions">
           <a class="button button-light" href="#break-room">
             <span class="button-face"><span class="button-label">Find Your Break <span aria-hidden="true">↗</span></span></span>
+          </a>
+          <a href="#products" class="break-seal" aria-label="Scroll to KitKat products">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs><path id="letter-ring" d="M50 50m-35 0a35 35 0 1 1 70 0a35 35 0 1 1 -70 0"/></defs>
+              <text><textPath href="#letter-ring" textLength="219">SCROLL TO BREAK · SCROLL TO BREAK · </textPath></text>
+              <path class="seal-arrow" d="M50 30V70 M36 56L50 70L64 56" stroke="currentColor" stroke-width="2" fill="none"/>
+            </svg>
           </a>
           <a class="button button-outline" href="#products">
             <span class="button-face"><span class="button-label">Explore Flavors <span aria-hidden="true">↗</span></span></span>
