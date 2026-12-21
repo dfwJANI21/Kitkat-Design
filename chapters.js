@@ -224,7 +224,7 @@
       return "polygon(" + [...edge(50 - gap), ...edge(50 + gap).reverse()].join(",") + ")";
     }
     // Hero and card share a centre and angle. Only the wrapper size changes.
-    tl.to(pack, { width: packSize, duration: .99, ease: "power1.inOut" }, .04)
+    tl.to(pack, { width: packSize, autoRound: false, duration: .99, ease: "power1.inOut" }, .04)
       .to(".aureole", { scale: 1.8, opacity: 0, duration: .27 }, .01)
       .to(".figure-left, .figure-right", {
         xPercent: i => i ? 43 : -43, ease: "power1.inOut", duration: .89,
